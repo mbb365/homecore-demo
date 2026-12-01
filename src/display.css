@@ -1679,3 +1679,6 @@ button.tfAreaIcon{cursor:pointer}
    and the selectors"); white on it still reads well (5.7:1) */
 #app.light{--bright:#6b665f;--segment-fill:#6b665f}
 #app.light :is(.tfMoreDots.hcMorePageIcons button[aria-selected="true"],.hcMorePower.on:not(.tfMore *)){background:#6b665f;color:#fbf9f6}
+/* the toast fades in, rising a little from below, never sliding in from the side (Matt, 1 Dec: its centring was animated) */
+#app .toast.tfToast{transition:opacity .2s ease}
+#app .toast.tfToast,#app .toast.tfToast.show{transform:translate(-50%,0)}

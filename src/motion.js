@@ -299,7 +299,8 @@ export function toastIn(el) {
   if (reduced()) return;
   const p = M.confirm;
   // the toast's own place (translate -50%) stays; the rise is added to it
-  el.animate([{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }], { duration: p.dur, easing: p.enter === 'pop' ? EASE.land : EASE.spring });
+  // it fades in as it rises a little from below, gently, no overshoot (Matt, 1 Dec: "just make it fade in from the bottom")
+  el.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 320, easing: EASE.standard });
   const path = el.querySelector('.mvTick path');
   if (path && p.draw) path.animate([{ strokeDasharray: '1', strokeDashoffset: '1' }, { strokeDasharray: '1', strokeDashoffset: '0' }], { duration: 420, delay: p.dur * 0.5, easing: EASE.standard, fill: 'backwards' });
 }

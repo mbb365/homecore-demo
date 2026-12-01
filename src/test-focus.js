@@ -171,7 +171,30 @@ export function mountTestFocus(root, { config, getHass }) {
      have to hold down to confirm"): Cancel, or hold to reset; held through, everything the demo keeps in this browser is
      cleared and it comes back on this same page, Settings, with no load-in, and says so */
   const RESET_DONE = 'homecore-demo-reset-done', RESET_COPY = 'homecore-demo-reset-copy', RESET_UNDONE = 'homecore-demo-reset-undone';
+  /* nothing to reset (Matt, 1 Dec: "if there's no changes to reset from the default… a pop-up window that says you've made no
+     changes"): when the demo starts fresh (a first visit, or just reset) it notes what it keeps once it has settled; Reset
+     then compares what's kept now (leaving out what it notes for itself, like a light's last brightness) */
+  const PRISTINE = 'homecore-demo-pristine', SEEN = 'homecore-demo-seen', OWN = /last-bright|last-colour|pristine|-seen$|dashboard-welcome/;
+  const demoState = () => { try { return JSON.stringify(Object.keys(localStorage).filter((k) => /^(homecore|move[-_]assistant)/.test(k) && !OWN.test(k)).sort().map((k) => [k, localStorage.getItem(k)])); } catch (_e) { return null; } };
+  (() => {
+    let fresh = false;
+    try { fresh = !localStorage.getItem(SEEN); localStorage.setItem(SEEN, '1'); } catch (_e) { return; }
+    if (fresh) setTimeout(() => { const now = demoState(); if (now != null) try { localStorage.setItem(PRISTINE, now); } catch (_e) { /* fine */ } }, 3000);
+  })();
+  function nothingToReset(opener) {
+    app.querySelector('.hcResetBack')?.remove();
+    app.insertAdjacentHTML('beforeend', '<div class="hcSecBack hcResetBack"><div class="hcLe hcSecDialog hcSecConfirm" role="alertdialog" aria-modal="true" aria-labelledby="hcResetTitle" aria-describedby="hcResetText">' +
+      '<div class="hcSecConfirmBody"><div class="activityTitle" id="hcResetTitle">Nothing to reset</div><p id="hcResetText">You haven\'t made any changes yet. Click around a bit, then come back to reset.</p></div>' +
+      '<div class="hcLeFoot hcSecOne"><button class="primary" type="button" data-reset-cancel>OK</button></div></div></div>');
+    const back = app.querySelector('.hcResetBack');
+    const close = () => { root.removeEventListener('keydown', onKey, true); back.remove(); opener?.focus?.({ preventScroll: true }); };
+    const onKey = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); close(); } };
+    root.addEventListener('keydown', onKey, true);
+    back.addEventListener('click', (ev) => { if (ev.target === back || ev.target.closest('[data-reset-cancel]')) close(); });
+    back.querySelector('[data-reset-cancel]').focus({ preventScroll: true });
+  }
   function resetPopup(opener) {
+    try { const was = localStorage.getItem(PRISTINE); if (was != null && was === demoState()) { nothingToReset(opener); return; } } catch (_e) { /* ask as usual */ }
     app.querySelector('.hcResetBack')?.remove();
     app.insertAdjacentHTML('beforeend', '<div class="hcSecBack hcResetBack"><div class="hcLe hcSecDialog hcSecConfirm" role="alertdialog" aria-modal="true" aria-labelledby="hcResetTitle" aria-describedby="hcResetText">' +
       '<div class="hcSecConfirmBody"><div class="activityTitle" id="hcResetTitle">Are you sure?</div><p id="hcResetText">Home, My Cool Dashboard, the area cards and these settings go back to how the demo began, in this browser.</p></div>' +
