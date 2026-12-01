@@ -29,6 +29,8 @@ const CARDS = '#homeView .tfBoardItem:not(.tfDashTitle)';
 let stop = null; // the run in progress, so a replay can end it
 export function playIntro(root, app, c = INTRO) {
   if (reduced()) return;
+  // not when the demo was just reset from Settings: it comes back on that page as it was (Matt, 1 Dec)
+  try { if (sessionStorage.getItem('homecore-demo-reset-done') != null) return; } catch (_e) { /* plays */ }
   stop?.();
   const shell = root.querySelector('.shell');
   if (!shell) return;
