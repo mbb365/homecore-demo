@@ -1672,3 +1672,10 @@ button.tfAreaIcon{cursor:pointer}
 #app .hcPage .hcHead>.hcHeadActions{opacity:calc(1 - var(--hc-scroll,0))}
 #app.hcScrolled .hcPage .hcHead>.hcHeadActions{pointer-events:none}
 #app.hcScrolled .hcPage .hcHead>.hcHeadActions *{pointer-events:none}
+/* the reset's Are you sure: Cancel is just its word, no button behind it (Matt, 1 Dec) */
+#app .hcResetBack .hcLeCancel{background:none;padding:0 8px;color:var(--text)}
+#app .hcResetBack .hcLeCancel:hover{text-decoration:underline;text-underline-offset:3px}
+/* light mode's black on buttons and selections a lighter warm grey (Matt, 1 Dec: "the black is a bit intense on the buttons…
+   and the selectors"); white on it still reads well (5.7:1) */
+#app.light{--bright:#6b665f;--segment-fill:#6b665f}
+#app.light :is(.tfMoreDots.hcMorePageIcons button[aria-selected="true"],.hcMorePower.on:not(.tfMore *)){background:#6b665f;color:#fbf9f6}
