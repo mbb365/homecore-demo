@@ -88,7 +88,7 @@ const TOGGLES = ['switch', 'fan', 'input_boolean', 'automation'];
 // bottom on phones.
 const LOOK_KEY = 'move-assistant-house-look';
 // Settings → Appearance in groups, each named above its card (Matt, 8 Nov)
-const LOOK_GROUPS = [['look', 'Look'], ['house', 'House page'], ['weather', 'Weather']];
+const LOOK_GROUPS = [['look', 'Look'], ['house', 'House page'], ['weather', 'Weather'], ['reset', 'Reset']];
 const MORE_STYLES = [['popup', 'Popup'], ['sheet', 'Sheet']];
 // Settings → Appearance → Long names (Matt, 31 Oct): how a name or state too long for its space shows
 const NAME_STYLES = [['auto', 'Automatic'], ['cut', 'Cut short'], ['wrap', 'Two lines'], ['scroll', 'Scroll']];
@@ -190,6 +190,8 @@ export function mountTestFocus(root, { config, getHass }) {
     group('house').insertAdjacentHTML('beforeend', settingRow('Lights', 'How lights show on the house page.', seg('lightsChoice', 'Lights', 'data-lights', [['tile', 'HomeCore tile'], ['dac', 'Dual Axis Controller']]), 'lightsRow') +
       settingRow('Pad', 'What the Dual Axis Controller’s pad sets on its tile.', seg('dacPadChoice', 'Pad', 'data-dac-pad', [['temperature', 'Temperature'], ['colour', 'Colour']]), 'dacPadRow'));
     [rowOf($('hoursChoice')), rowOf($('wxStyleChoice'))].forEach((row) => row && group('weather').appendChild(row));
+    // under the weather, the demo back to how it began (Matt, 1 Dec: "add it back to homecore settings under the weather")
+    group('reset').insertAdjacentHTML('beforeend', settingRow('Back to the start', 'Home, My Cool Dashboard, the area cards and these settings go back to how the demo began, in this browser.', '<button class="pill" type="button" data-demo-reset>Reset</button>'));
     const pane = $('housePane'), bar = pane.querySelector('.houseTabs'), mark = bar.querySelector('.rubberIndicator');
     new ResizeObserver(() => fitChoices()).observe(pane);
     // the sliding mark under the open tab, as on Move Assistant's settings; placed again whenever the bar shows or resizes
@@ -213,6 +215,19 @@ export function mountTestFocus(root, { config, getHass }) {
       }
       const fav = ev.target.closest('[data-light-fav]');
       if (fav) { toggleStar(fav.dataset.lightFav); return; }
+      // Reset asks once more (Are you sure?), then clears what the demo keeps in this browser and starts it again
+      const reset = ev.target.closest('[data-demo-reset]');
+      if (reset) {
+        if (!reset.classList.contains('primary')) {
+          reset.classList.replace('pill', 'primary'); reset.textContent = 'Are you sure? Reset';
+          clearTimeout(reset._back); reset._back = setTimeout(() => { reset.classList.replace('primary', 'pill'); reset.textContent = 'Reset'; }, 4000);
+          return;
+        }
+        try { Object.keys(localStorage).filter((k) => /^(homecore|move[-_]assistant)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch (_e) { /* nothing kept */ }
+        location.hash = '#/home';
+        location.reload();
+        return;
+      }
       // a light's card on a phone: its tile and pad as choices (the table's lists, as segments)
       const pick = ev.target.closest('[data-light-pick]');
       if (pick) {
