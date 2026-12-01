@@ -92,12 +92,15 @@ export function playIntro(root, app, c = INTRO) {
         l.style.animationDelay = j.delays[i] + 'ms';
       }));
     };
-    // first the greeting, then the house's name (Matt, 17 Nov)
+    // the house's name first; the greeting comes last of all, once the blue has faded and the cards are in, so it never
+    // shows its page-coloured words over the blue (Matt, 30 Nov: "the greeting should be the last thing to load in")
     const title = [...root.querySelectorAll('#homeView .tfDashTitle')].find(inView), greet = title?.querySelector('.tfGreeting');
     const greetNodes = greet ? textsOf(greet) : [], nameNodes = title ? textsOf(title, greet) : [];
     const t = introTimes(c, greetNodes.reduce((n, x) => n + x.nodeValue.length, 0), nameNodes.reduce((n, x) => n + x.nodeValue.length, 0));
-    spin(greetNodes, c.greetStart, c.greetStagger);
-    spin(nameNodes, t.nameStart, c.nameStagger);
+    const greetAt = Math.round(Math.max(c.skyHold + c.skyFade, t.lastCard + c.cardDur * 0.6));
+    // no wipe, letter by letter (Matt, 30 Nov: "the wipe looks a bit cheesy"): the name fades in whole, then the greeting
+    if (title) { title.style.setProperty('--intro-name-d', t.nameStart + 'ms'); title.style.setProperty('--intro-greet-d', greetAt + 'ms'); }
+    const greetEnd = greetAt + c.letterDur;
     // then the cards fade up one after another, top to bottom, left to right
     const at = (el) => el.getBoundingClientRect();
     cards = [...root.querySelectorAll(CARDS)].filter(inView).sort((a, b) => at(a).top - at(b).top || at(a).left - at(b).left);
@@ -105,18 +108,12 @@ export function playIntro(root, app, c = INTRO) {
     // Home's weather icon fades in with the summaries' icons, not with the title (Matt, 26 Nov: "the same time as the other icons")
     const sums = cards.find((el) => el.matches('[data-k="sums"]'));
     if (title && sums) title.style.setProperty('--intro-icons-d', sums.style.getPropertyValue('--intro-d'));
-    // each card's words spin in with it
-    root.querySelectorAll(c.words === 'all' ? ALL : NAMES).forEach((el) => {
-      const card = el.closest(CARDS);
-      if (card?.matches('[data-k="sums"],[data-k="favs"]')) return; // the summaries' and Favourites' words don't spin: they only fade in
-      if (!card || !inView(el) || el.closest('.hcIntroWord') || el.querySelector('.hcIntroWord')) return;
-      spin(textsOf(el), (parseInt(card.style.getPropertyValue('--intro-d'), 10) || t.cardStart) + c.letterAfter, c.letterStagger, c.letterSpread);
-    });
+    // (a card's words come in with it as it fades up: no letters spinning in)
     lay();
     void app.offsetWidth; // a replay starts its animations again
     app.classList.add('hcIntroGo');
     // done: the words back to plain text, the sky gone
-    timers.push(setTimeout(end, t.end + 100));
+    timers.push(setTimeout(end, Math.max(t.end, greetEnd) + 100));
   };
   stop = end;
   // once the page has placed its cards, so they're where they'll stay (Home and the custom dashboard both give each
