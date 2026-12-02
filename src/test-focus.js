@@ -10,6 +10,7 @@
 import { createHouse, isMadeUp, solarHistory, PLANT_RANGE } from './house.js';
 import { ICONS as HC_ICONS, svg as hcSvg } from './hc-icons.js';
 import { mountWeatherBento } from './weather-bento.js';
+import { haSpace } from './space.js';
 import { wbSmoothIcon } from './weather-bento-art.js';
 import { createCoverArt, coverKind } from './cover-art.js';
 import { cardInk, parseColour, hexRgb, rgbHex } from './look.js';
@@ -2323,7 +2324,8 @@ export function mountTestFocus(root, { config, getHass }) {
      (on phones as tall as it needs), 20 apart; the summaries as wide as the cards. Favourites and the weather card are two
      columns, each area one: Favourites, three areas, the weather, three more, then the rest */
   // a two-column card is two columns and 16 (520 at 252), as Matt drew Favourites and the weather
-  const HOME = { gap: 20, phoneGap: 16, inner: 16, col: 252, row: 337, nameGap: 32, sumsGap: 32, /* doubled (Matt, 26 Nov: "double the space between the summaries and the rest… and between the title and the summaries") */ full: 1336, floorTop: 12, floorHead: 24, floorGap: 16 };
+  // spacing comes from Home Assistant's tokens (--ha-space-*, index.html), so the layout and the CSS agree (2 Dec: 20 apart -> 16)
+  const HOME = { gap: haSpace(4), phoneGap: haSpace(4), inner: haSpace(4), col: 252, row: 337, nameGap: haSpace(8), sumsGap: haSpace(8), /* doubled (Matt, 26 Nov: "double the space between the summaries and the rest… and between the title and the summaries") */ full: 1336, floorTop: haSpace(3), floorHead: haSpace(6), floorGap: haSpace(4) };
   /* the area cards' size, picked in Edit Home page (Matt, 12 Nov: "change the size of the area cards", Small, Medium or
      Large; Large is his Figma card). Each gives up to 15% on a smaller screen, its reading with it */
   // the dashboard's S, M and L (2, 3 and 4 rows) a peg wide, so an area card on Home is the dashboard's at the same size

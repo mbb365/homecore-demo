@@ -34,11 +34,11 @@
 #app .tfMoreBackdrop{-webkit-backdrop-filter:blur(2.4px);backdrop-filter:blur(2.4px)}
 
 /* 9 · confirmations: the toast's message at 18, a tick in a green 40 room at its start */
-#app .toast.tfToast{min-height:58px;box-sizing:border-box;padding:9px 18px 9px 9px;gap:14px;border-radius:29px;font-size:18px;line-height:1.2}
+#app .toast.tfToast{min-height:58px;box-sizing:border-box;padding:var(--ha-space-2) var(--ha-space-4) var(--ha-space-2) var(--ha-space-2);gap:var(--ha-space-3);border-radius:29px;font-size:18px;line-height:1.2}
 #app .toast .mvTick{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:var(--r-inner);background:var(--mv-ok);color:#fff}
 #app .toast .mvTick svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #app .toast .mvToastText{font-weight:600}
-#app .toast .toastAction{font-size:16px;margin-left:2px}
+#app .toast .toastAction{font-size:16px;margin-left:var(--ha-space-1)}
 
 /* 6 · graphs: a 1 line, its fill under it, three grid lines */
 #app .mvGrid{stroke:var(--divider,rgba(127,127,127,.25));stroke-width:1;vector-effect:non-scaling-stroke}

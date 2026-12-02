@@ -56,18 +56,18 @@ button,input{font:inherit}
 
 :host(.lightBody){background:#EEEBE8;color-scheme:light}
 
-.view{display:none;width:100%;max-width:1184px;margin:0 auto;padding:22px 22px 76.8px}.view.active{display:block;flex:1 0 auto}
+.view{display:none;width:100%;max-width:1184px;margin:0 auto;padding:var(--ha-space-6) var(--ha-space-6) 76.8px}.view.active{display:block;flex:1 0 auto}
 .card,.panel,.tile{
-  position:relative;background:var(--card);border-radius:36px;padding:22px;
+  position:relative;background:var(--card);border-radius:36px;padding:var(--ha-space-6);
   border-top:0.32px solid var(--line);border-left:0.32px solid var(--line);border-right:0.32px solid var(--line);border-bottom:0.16px solid var(--lineb)
 }
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--ha-space-4)}
 .eyebrow{text-transform:uppercase;color:var(--muted)}
-.sub{color:var(--muted);margin-top:6.4px}
+.sub{color:var(--muted);margin-top:var(--ha-space-2)}
 .pill,.primary,.navBtn,.tab,.back,.hideBtn,.addBtn{cursor:pointer}
 .pill{
   min-height:0;
-  padding:3.2px 0;
+  padding:var(--ha-space-1) 0;
   border:0;
   border-radius:0;
   background:transparent;
@@ -75,20 +75,20 @@ button,input{font:inherit}
   text-decoration-line:underline;
   text-decoration-thickness:0.8px;
   text-underline-offset:3.2px}
-.tab,.back{border-radius:799.2px;min-height:41.6px;padding:0 16px;background:var(--control);border:0.32px solid var(--line);color:var(--text)}
-.primary{border-radius:799.2px;min-height:41.6px;padding:0 16px;border:0;background:var(--bright);color:var(--on-bright)}
+.tab,.back{border-radius:799.2px;min-height:41.6px;padding:0 var(--ha-space-4);background:var(--control);border:0.32px solid var(--line);color:var(--text)}
+.primary{border-radius:799.2px;min-height:41.6px;padding:0 var(--ha-space-4);border:0;background:var(--bright);color:var(--on-bright)}
 
 /* HOME */
 .activityCard{grid-column:span 6}
 .weekly{grid-column:span 6}
 .activityCard,.weekly{min-height:288px}
-.sourceTag{display:inline-flex;margin-top:11.2px;padding:4px;border-radius:799.2px;background:var(--chip);color:var(--soft)}
-.workoutFooter{display:flex;justify-content:space-between;align-items:end;gap:22.4px;flex-wrap:wrap;margin-top:22.4px;width:100%;box-sizing:border-box}
+.sourceTag{display:inline-flex;margin-top:var(--ha-space-3);padding:var(--ha-space-1);border-radius:799.2px;background:var(--chip);color:var(--soft)}
+.workoutFooter{display:flex;justify-content:space-between;align-items:end;gap:var(--ha-space-6);flex-wrap:wrap;margin-top:var(--ha-space-6);width:100%;box-sizing:border-box}
 
 .workoutGallery{
   grid-column:span 12;
   display:flex;
-  gap:16px;
+  gap:var(--ha-space-4);
   height:288px;
   overflow:hidden}
 .workoutPanel{
@@ -98,7 +98,7 @@ button,input{font:inherit}
   min-width:70.4px;
   background:var(--card);
   border-radius:28.8px;
-  padding:22.4px;
+  padding:var(--ha-space-6);
   border-top:0.32px solid var(--line);
   border-left:0.32px solid var(--line);
   border-right:0.32px solid var(--line);
@@ -117,7 +117,7 @@ button,input{font:inherit}
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:14.4px}
+  padding:var(--ha-space-4)}
 
 .workoutPanel{
   --edge-proximity:0;
@@ -250,8 +250,8 @@ button,input{font:inherit}
   writing-mode:vertical-rl;
   transform:rotate(180deg);
   white-space:nowrap}
-.workoutPanelTop{display:flex;justify-content:space-between;align-items:flex-start;gap:22.4px;width:100%;min-width:0;box-sizing:border-box}
-.workoutPanelActions{display:flex;gap:22.4px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-left:auto}
+.workoutPanelTop{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--ha-space-6);width:100%;min-width:0;box-sizing:border-box}
+.workoutPanelActions{display:flex;gap:var(--ha-space-6);flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-left:auto}
 
 .startWorkoutBtn{
   background:var(--primary)!important;
@@ -266,17 +266,17 @@ button,input{font:inherit}
   color:var(--muted)}
 
 @media(max-height:820px) and (min-width:621px){
-  .modalStatic{padding:17.6px 22.4px}
+  .modalStatic{padding:var(--ha-space-4) var(--ha-space-6)}
   .timeTile{min-height:124.8px}
 }
 
 @media(max-width:900px){.weekCopy{white-space:normal}
-  .workoutGallery{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:3.2px}
+  .workoutGallery{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--ha-space-1)}
   .workoutPanel,.workoutPanel.active{height:288px;flex:0 0 min(68.8vw,544px);min-width:min(68.8vw,544px);scroll-snap-align:start}
   .workoutPanel.addPanel{flex-basis:80px;min-width:80px}
   .panelCollapsed{display:none}
 }
-.moveActions{display:flex;gap:22.4px;flex-wrap:wrap}
+.moveActions{display:flex;gap:var(--ha-space-6);flex-wrap:wrap}
 
 @keyframes feelingWarp{
   0%{
@@ -299,8 +299,8 @@ button,input{font:inherit}
 
 
 .tempoExperiment{
-  margin-top:14.4px;
-  padding-top:16px;
+  margin-top:var(--ha-space-4);
+  padding-top:var(--ha-space-4);
   border-top:0.32px solid var(--line)
 }
 .tempoEstimate{white-space:nowrap}
@@ -338,14 +338,14 @@ button,input{font:inherit}
 .tempoSlow{bottom:9.6px;left:50%;transform:translateX(-50%)}
 .tempoHard{right:9.6px;top:50%;transform:translateY(-50%)}
 .tempoLow{left:9.6px;top:50%;transform:translateY(-50%)}
-.tempoReadout{margin-top:9.6px;color:var(--muted)}
+.tempoReadout{margin-top:var(--ha-space-2);color:var(--muted)}
 
-.tempoRevealRow{margin-top:11.2px}
+.tempoRevealRow{margin-top:var(--ha-space-3)}
 .tempoRevealBtn{
   color:var(--muted);
   text-decoration-color:var(--muted)}
 .editTempoExperiment{
-  margin-top:11.2px}
+  margin-top:var(--ha-space-3)}
 .editTempoExperiment[hidden]{display:none}
 
 .testingZone{
@@ -360,7 +360,7 @@ button,input{font:inherit}
 }
 .testingZoneInner{
   position:relative;
-  padding:19.2px;
+  padding:var(--ha-space-5);
   background:
     linear-gradient(rgba(176,186,199,.045) 0.8px,transparent 0.8px),
     linear-gradient(90deg,rgba(176,186,199,.045) 0.8px,transparent 0.8px),
@@ -382,7 +382,7 @@ button,input{font:inherit}
 .testingZone .tempoEstimate{
   color:#aeb4bf}
 .testingZoneExplanation{
-  margin:8px 0 0;
+  margin:var(--ha-space-2) 0 0;
   color:#9ea5b0;
   text-align:left
 }
@@ -390,15 +390,15 @@ button,input{font:inherit}
   display:grid;
   grid-template-columns:minmax(224px,288px) minmax(0,1fr);
   grid-template-areas:"controller feedback";
-  gap:25.6px;
+  gap:var(--ha-space-6);
   align-items:start
 }
 .testingFeedbackForm{
   grid-area:feedback;
   display:grid;
-  gap:14.4px;
+  gap:var(--ha-space-4);
   min-width:0;
-  padding:16px;
+  padding:var(--ha-space-4);
   border:0.32px solid var(--line);
   border-radius:16px;
   background:#252525
@@ -407,7 +407,7 @@ button,input{font:inherit}
   color:#d6d9df}
 .testingFeedbackField{
   display:grid;
-  gap:6.4px;
+  gap:var(--ha-space-2);
   color:#9ea5b0}
 .testingFeedbackField select,
 .testingFeedbackField textarea{
@@ -416,7 +416,7 @@ button,input{font:inherit}
   background:#171717;
   color:#d6d9df;
   border-radius:11.2px;
-  padding:8px 9.6px;
+  padding:var(--ha-space-2) var(--ha-space-2);
   font:inherit
 }
 .testingFeedbackField textarea{resize:vertical;min-height:65.6px}
@@ -440,7 +440,7 @@ button,input{font:inherit}
 .testingFeedbackSubmit{
   justify-self:start;
   min-height:33.6px;
-  padding:0 12.8px;
+  padding:0 var(--ha-space-3);
   border-radius:11.2px;
   border:0;
   background:rgba(255,255,255,.88);
@@ -515,24 +515,24 @@ button,input{font:inherit}
 .addPanelPlus .icon,.addFab .icon{width:24px;height:24px}
 .checkinTabIcon .icon{width:18px;height:18px}
 .weekTick .icon{width:1em;height:1em}
-.activityRows{display:grid;gap:9.6px}
-.activityRow{display:grid;grid-template-columns:43.2px minmax(0,1fr);align-items:center;gap:11.2px;background:var(--tile-2);border-radius:24px;padding:12px 14px}
+.activityRows{display:grid;gap:var(--ha-space-2)}
+.activityRow{display:grid;grid-template-columns:43.2px minmax(0,1fr);align-items:center;gap:var(--ha-space-3);background:var(--tile-2);border-radius:24px;padding:var(--ha-space-3) var(--ha-space-3)}
 .activityRowIcon{width:43.2px;height:43.2px;border-radius:16px;background:var(--icon-bg);display:grid;place-items:center;font-size:16px}
-.activityRowMeta{color:var(--soft);margin-top:2.4px}
-.toast{position:absolute;right:20.8px;top:20.8px;z-index:60;background:var(--bright);color:var(--on-bright);border-radius:799.2px;padding:8.8px 12.8px;opacity:0;transform:translateY(-6.4px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.activityRowMeta{color:var(--soft);margin-top:var(--ha-space-1)}
+.toast{position:absolute;right:20.8px;top:20.8px;z-index:60;background:var(--bright);color:var(--on-bright);border-radius:799.2px;padding:var(--ha-space-2) var(--ha-space-3);opacity:0;transform:translateY(-6.4px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
 .toast.show{opacity:1;transform:none}
-.weekCopy{color:var(--muted);margin-top:9.6px;max-width:none;white-space:nowrap}
+.weekCopy{color:var(--muted);margin-top:var(--ha-space-2);max-width:none;white-space:nowrap}
 .weekChip{
   background:var(--tile-2);
   border-radius:12.8px;
   min-height:60.8px;
-  padding:9.6px 11.2px;
+  padding:var(--ha-space-2) var(--ha-space-3);
   display:flex;
   flex-direction:column;
   justify-content:space-between;
   gap:6.4px
 }
-.weekChipTop{display:flex;justify-content:space-between;align-items:center;gap:6.4px}
+.weekChipTop{display:flex;justify-content:space-between;align-items:center;gap:var(--ha-space-2)}
 .weekTick{font-size:11.2px;font-weight:800;line-height:1}
 .weekChip.total{background:var(--card2)}
 
@@ -544,14 +544,14 @@ button,input{font:inherit}
 .pixelTrailCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 #app.light .pixelTrailCanvas{opacity:.46}
 
-.sessionHead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.sessionActions{display:flex;gap:22.4px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.sessionHead{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--ha-space-4)}
+.sessionActions{display:flex;gap:var(--ha-space-6);align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .holdEnd{
   position:relative;
   overflow:hidden;
   min-width:110.4px;
   min-height:41.6px;
-  padding:0 16px;
+  padding:0 var(--ha-space-4);
   border-radius:799.2px;
   border:0.32px solid var(--line);
   background:var(--control);
@@ -561,16 +561,16 @@ button,input{font:inherit}
   touch-action:none}
 .holdEndFill{position:absolute;inset:0 auto 0 0;width:0;background:var(--bright);pointer-events:none}
 .holdEndLabel{position:relative;z-index:1;mix-blend-mode:difference;color:#fff}
-.holdEnd.holding{border-color:var(--muted)}.exerciseTitle{margin-top:4.8px;color:var(--accent-text)}
-.meta{color:var(--muted);margin-top:4.8px}
+.holdEnd.holding{border-color:var(--muted)}.exerciseTitle{margin-top:var(--ha-space-1);color:var(--accent-text)}
+.meta{color:var(--muted);margin-top:var(--ha-space-1)}
 .progress{
   height:46.4px;
   padding:0;
   background:transparent;
   border-radius:17.6px;
   display:flex;
-  gap:3.2px;
-  margin-top:19.2px;
+  gap:var(--ha-space-1);
+  margin-top:var(--ha-space-5);
   overflow:hidden}
 .progressSegment{
   appearance:none;
@@ -606,44 +606,44 @@ button,input{font:inherit}
 .progressSegment.rewindable:hover{filter:brightness(1.08)}
 .progressSegment:focus-visible{outline:1.6px solid var(--primary);outline-offset:-2.4px}
 
-.workGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:16px;margin-top:16px}
+.workGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:var(--ha-space-4);margin-top:var(--ha-space-4)}
 .timerCard,.movementCard,.nextCard{position:relative;border-radius:28.8px;border-top:0.32px solid var(--line);border-left:0.32px solid var(--line);border-right:0.32px solid var(--line);border-bottom:0.16px solid var(--lineb)}
 .timerCard{min-height:344px;background:var(--timer);overflow:hidden}
 .fill{position:absolute;inset:0 auto 0 0;width:100%;background:var(--timer-fill);transition:width .2s linear}
 .digits{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(152px,22.4vw,312px);font-weight:850;letter-spacing:-.11em;color:white;mix-blend-mode:difference;font-variant-numeric:tabular-nums}
-.movementCard{background:var(--stage);min-height:344px;display:grid;place-items:center;padding:22.4px}
+.movementCard{background:var(--stage);min-height:344px;display:grid;place-items:center;padding:var(--ha-space-6)}
 
 .movementCard{overflow:hidden}
 .movementRippleCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 
 
 .sectionLabel{
-  margin:0 0 8px 22.4px}
+  margin:0 0 var(--ha-space-2) var(--ha-space-6)}
 .moveSection{
   grid-column:span 12}
 .moveSection .workoutGallery{width:100%}
 
-.nextWrap{margin-top:16px}.nextLabel{margin:0 0 8px 22.4px}
-.nextCard{background:var(--card);padding:22.4px;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:116.8px}
-.nextMain{display:flex;align-items:center;gap:14.4px;min-width:0}
+.nextWrap{margin-top:var(--ha-space-4)}.nextLabel{margin:0 0 var(--ha-space-2) var(--ha-space-6)}
+.nextCard{background:var(--card);padding:var(--ha-space-6);display:flex;justify-content:space-between;align-items:center;gap:var(--ha-space-4);min-height:116.8px}
+.nextMain{display:flex;align-items:center;gap:var(--ha-space-4);min-width:0}
 .nextIcon{width:52.8px;height:52.8px;border-radius:19.2px;background:var(--icon-bg);display:grid;place-items:center;font-size:20.8px;flex:0 0 auto}
 
 
 .sectionLabel{
-  margin:0 0 8px 22.4px}
+  margin:0 0 var(--ha-space-2) var(--ha-space-6)}
 .moveSection{
   grid-column:span 12}
 .moveSection .workoutGallery{width:100%}
 
-.nextWrap{margin-top:16px}
-.nextLabel{margin:0 0 8px 22.4px}
+.nextWrap{margin-top:var(--ha-space-4)}
+.nextLabel{margin:0 0 var(--ha-space-2) var(--ha-space-6)}
 .nextCard{
   background:var(--card);
-  padding:22.4px;
+  padding:var(--ha-space-6);
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:22.4px;
+  gap:var(--ha-space-6);
   min-height:86.4px;
   border-radius:28.8px;
   border-top:0.32px solid var(--line);
@@ -651,31 +651,31 @@ button,input{font:inherit}
   border-right:0.32px solid var(--line);
   border-bottom:0.16px solid var(--lineb)
 }
-.nextMain{display:flex;align-items:center;gap:14.4px;min-width:0}
+.nextMain{display:flex;align-items:center;gap:var(--ha-space-4);min-width:0}
 .nextIcon{width:43.2px;height:43.2px;border-radius:12.8px;background:var(--icon-bg);display:grid;place-items:center;font-size:16px;flex:0 0 auto}
 .sessionControlRow{
   display:flex;
   justify-content:flex-end;
-  gap:22.4px;
+  gap:var(--ha-space-6);
   align-items:center;
   margin-top:16px
 }
-.skipBtn{min-width:120px;min-height:41.6px;padding:0 14.4px;border:0.8px solid var(--line);background:transparent;color:var(--text);text-decoration:none}
-.pause{min-width:120px;min-height:41.6px;padding:0 16px}
+.skipBtn{min-width:120px;min-height:41.6px;padding:0 var(--ha-space-4);border:0.8px solid var(--line);background:transparent;color:var(--text);text-decoration:none}
+.pause{min-width:120px;min-height:41.6px;padding:0 var(--ha-space-4)}
 
 
 .upcomingList{
   display:grid;
-  gap:9.6px;
-  margin-top:9.6px}
+  gap:var(--ha-space-2);
+  margin-top:var(--ha-space-2)}
 .upcomingCard{
   --future-opacity:1;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:22.4px;
+  gap:var(--ha-space-6);
   min-height:86.4px;
-  padding:22.4px;
+  padding:var(--ha-space-6);
   border-radius:28.8px;
   background:var(--card);
   border-top:0.32px solid var(--line);
@@ -695,17 +695,17 @@ button,input{font:inherit}
 .upcomingCard.sessionHidden .upcomingName{text-decoration:line-through}
 .upcomingCard.sessionHidden .upcomingIcon{opacity:.45}
 .upcomingCard.sessionHidden .upcomingMeta{opacity:.55}
-.upcomingInfo{display:flex;align-items:center;gap:14.4px;min-width:0}
+.upcomingInfo{display:flex;align-items:center;gap:var(--ha-space-4);min-width:0}
 .upcomingIcon{
   width:43.2px;height:43.2px;flex:0 0 auto;
   border-radius:12.8px;background:var(--icon-bg);
   display:grid;place-items:center;font-size:16px
 }
-.upcomingMeta{color:var(--muted);margin-top:4px}
+.upcomingMeta{color:var(--muted);margin-top:var(--ha-space-1)}
 .skipSessionBtn{
   flex:0 0 auto;
   min-height:41.6px;
-  padding:0 14.4px;
+  padding:0 var(--ha-space-4);
   border:0.8px solid var(--line);
   background:transparent;
   color:var(--text)}
@@ -727,7 +727,7 @@ button,input{font:inherit}
 .countNum{font-size:clamp(144px,25.6vw,344px);font-weight:850;line-height:.75;letter-spacing:-.1em}
 
 /* SEE WORKOUT MODAL / CONTROL CENTER */
-.modalBackdrop{display:none;position:fixed;inset:0;width:100vw;height:100dvh;z-index:145;background:var(--scrim);padding:28px;box-sizing:border-box;align-items:center;justify-content:center}
+.modalBackdrop{display:none;position:fixed;inset:0;width:100vw;height:100dvh;z-index:145;background:var(--scrim);padding:var(--ha-space-6);box-sizing:border-box;align-items:center;justify-content:center}
 .modalBackdrop.open{display:flex}
 .modal{
   width:min(1184px,100%);
@@ -739,25 +739,25 @@ button,input{font:inherit}
   box-sizing:border-box;
   border-top:0.32px solid var(--line);border-left:0.32px solid var(--line);border-right:0.32px solid var(--line);border-bottom:0.16px solid var(--lineb)
 }
-.modalStatic{flex:0 0 auto;padding:22.4px;background:var(--modal);border-bottom:0.32px solid var(--divider)}
-.modalHead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:12.8px}
-.modalHeaderActions{display:flex;gap:22.4px;align-items:center;flex:0 0 auto}
-.modalHead h2{margin:2.4px 0 0}
-.editNameRow{display:grid;gap:6.4px;margin-bottom:11.2px}
+.modalStatic{flex:0 0 auto;padding:var(--ha-space-6);background:var(--modal);border-bottom:0.32px solid var(--divider)}
+.modalHead{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--ha-space-4);margin-bottom:var(--ha-space-3)}
+.modalHeaderActions{display:flex;gap:var(--ha-space-6);align-items:center;flex:0 0 auto}
+.modalHead h2{margin:var(--ha-space-1) 0 0}
+.editNameRow{display:grid;gap:var(--ha-space-2);margin-bottom:var(--ha-space-3)}
 .editNameLabel{color:var(--muted)}
-.editNameInput{min-height:42px;border-radius:var(--r-inner);border:0.32px solid var(--field-line);background:var(--input);color:var(--text);padding:0 16px}
-.timeTiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:11.2px;margin-bottom:11.2px}
+.editNameInput{min-height:42px;border-radius:var(--r-inner);border:0.32px solid var(--field-line);background:var(--input);color:var(--text);padding:0 var(--ha-space-4)}
+.timeTiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--ha-space-3);margin-bottom:var(--ha-space-3)}
 .timeTile{
   background:var(--tile);
   min-height:148.8px;
-  padding:16px 16px 16px;
+  padding:var(--ha-space-4) var(--ha-space-4) var(--ha-space-4);
   display:flex;
   flex-direction:column;
   justify-content:space-between}
 .timeHeader{
   display:flex;
   align-items:center;
-  gap:14.4px}
+  gap:var(--ha-space-4)}
 .timeIcon{
   width:46.4px;
   height:46.4px;
@@ -791,31 +791,31 @@ button,input{font:inherit}
   height:100%;
   opacity:0;
   cursor:pointer}
-.exerciseScroller{min-height:0;overflow-y:auto;padding:3.2px 16px 17.6px 22.4px;border-top:0.16px solid var(--divider);scrollbar-gutter:stable}
+.exerciseScroller{min-height:0;overflow-y:auto;padding:var(--ha-space-1) var(--ha-space-4) var(--ha-space-4) var(--ha-space-6);border-top:0.16px solid var(--divider);scrollbar-gutter:stable}
 .exerciseScroller::-webkit-scrollbar{width:6.4px}
 .exerciseScroller::-webkit-scrollbar-track{background:transparent}
 .exerciseScroller::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:799.2px}
-.sectionTitle{text-transform:uppercase;color:var(--muted);margin:14.4px 0 8px}
-.moveList{display:grid;gap:8px}.moveRow{display:flex;justify-content:space-between;align-items:center;gap:22.4px;background:var(--row);border-radius:20.8px;padding:22.4px}
-.moveRow.hidden{opacity:.46}.moveRow.hidden .moveItemName{text-decoration:line-through}.moveMeta{color:var(--muted);margin-top:4px}
-.hideBtn{border-radius:799.2px;min-height:32px;padding:0 11.2px;border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text)}
+.sectionTitle{text-transform:uppercase;color:var(--muted);margin:var(--ha-space-4) 0 var(--ha-space-2)}
+.moveList{display:grid;gap:var(--ha-space-2)}.moveRow{display:flex;justify-content:space-between;align-items:center;gap:var(--ha-space-6);background:var(--row);border-radius:20.8px;padding:var(--ha-space-6)}
+.moveRow.hidden{opacity:.46}.moveRow.hidden .moveItemName{text-decoration:line-through}.moveMeta{color:var(--muted);margin-top:var(--ha-space-1)}
+.hideBtn{border-radius:799.2px;min-height:32px;padding:0 var(--ha-space-3);border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text)}
 
-.removeBtn{position:relative;overflow:hidden;border-radius:799.2px;min-height:32px;padding:0 11.2px;border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}
+.removeBtn{position:relative;overflow:hidden;border-radius:799.2px;min-height:32px;padding:0 var(--ha-space-3);border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}
 .removeFill{position:absolute;inset:0 auto 0 0;width:0;background:var(--danger-fill);pointer-events:none;transition:width 0s linear}
 .removeLabel{position:relative;z-index:1}
-.addInput{min-height:41.6px;border-radius:799.2px;border:0.32px solid var(--field-line);background:var(--input);color:var(--text);padding:0 14.4px}
-.addBtn{border-radius:799.2px;min-height:42px;padding:0 16px;border:0;background:var(--bright);color:var(--on-bright)}
-.routineSummary{margin-top:14.4px;background:var(--sunken);border-radius:20.8px;padding:12.8px 14.4px;color:var(--soft)}
+.addInput{min-height:41.6px;border-radius:799.2px;border:0.32px solid var(--field-line);background:var(--input);color:var(--text);padding:0 var(--ha-space-4)}
+.addBtn{border-radius:799.2px;min-height:42px;padding:0 var(--ha-space-4);border:0;background:var(--bright);color:var(--on-bright)}
+.routineSummary{margin-top:var(--ha-space-4);background:var(--sunken);border-radius:20.8px;padding:var(--ha-space-3) var(--ha-space-4);color:var(--soft)}
 
 /* SETTINGS */
-.settingsHeader{display:flex;align-items:center;gap:12.8px;margin-bottom:24px}
+.settingsHeader{display:flex;align-items:center;gap:var(--ha-space-3);margin-bottom:var(--ha-space-6)}
 .back{width:46.4px;padding:0;font-size:24px}
 .tabs.rubberTabs{
   position:relative;
   display:inline-flex;
   gap:0;
-  padding:3.2px;
-  margin-bottom:17.6px;
+  padding:var(--ha-space-1);
+  margin-bottom:var(--ha-space-4);
   border-radius:12.8px;
   background:var(--control);
   border:0.32px solid var(--line);
@@ -835,24 +835,24 @@ button,input{font:inherit}
   position:relative;
   z-index:1;
   min-height:41.6px;
-  padding:0 16px;
+  padding:0 var(--ha-space-4);
   border:0;
   background:transparent;
   color:var(--text)}
 .tabs.rubberTabs .tab.active{color:var(--on-bright)}
 .settingsPane{display:none}.settingsPane.active{display:block}
-.integrationList,.toggleList{display:grid;gap:9.6px}
-.integration,.toggleRow{display:flex;justify-content:space-between;align-items:center;gap:14.4px;background:var(--raised);border-radius:22.4px;padding:14.4px 16px}.status{color:var(--muted);margin-top:3.2px}.note{color:var(--muted);line-height:1.5;max-width:688px}
+.integrationList,.toggleList{display:grid;gap:var(--ha-space-2)}
+.integration,.toggleRow{display:flex;justify-content:space-between;align-items:center;gap:var(--ha-space-4);background:var(--raised);border-radius:22.4px;padding:var(--ha-space-4) var(--ha-space-4)}.status{color:var(--muted);margin-top:var(--ha-space-1)}.note{color:var(--muted);line-height:1.5;max-width:688px}
 /* Figma Switch: rounded-square track, a knob that is flat on the side facing the middle */
 .switch{position:relative;width:50px;height:28px;padding:0;border-radius:var(--r-inner);background:var(--line);border:0.4px solid var(--line);opacity:1;flex:0 0 auto;cursor:pointer;transition:background .18s ease,opacity .18s ease}
 .switch:after{content:"";position:absolute;width:24px;height:24px;top:50%;left:1.6px;border-radius:12px 4px 4px 12px;background:var(--text);transform:translateY(-50%);transition:left .18s ease,border-radius .18s ease,background .18s ease}
 /* Figma Switch: off = line track + text knob; on = accent track + on-accent knob */
 .switch.on{background:var(--color-accent-primary);opacity:1}.switch.on:after{left:calc(100% - 25.6px);border-radius:4px 12px 12px 4px;background:var(--color-text-on-accent)}
 
-.themeChoice{display:flex;gap:9.6px;flex-wrap:wrap;align-items:center;margin:0}
-.themeBtn{min-height:32px;padding:0 11.2px;border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}
+.themeChoice{display:flex;gap:var(--ha-space-2);flex-wrap:wrap;align-items:center;margin:0}
+.themeBtn{min-height:32px;padding:0 var(--ha-space-3);border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}
 .themeBtn.active{background:var(--bright);color:var(--on-bright);border-color:var(--bright)}
-.wxLayoutBtn{min-height:32px;padding:0 11.2px;border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}
+.wxLayoutBtn{min-height:32px;padding:0 var(--ha-space-3);border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}
 .wxLayoutBtn[aria-pressed="true"]{background:var(--bright);color:var(--on-bright);border-color:var(--bright)}
 
 
@@ -860,7 +860,7 @@ button,input{font:inherit}
 .settingsSelect{
   min-width:96px;
   min-height:32px;
-  padding:0 27.2px 0 12px;
+  padding:0 var(--ha-space-6) 0 var(--ha-space-3);
   border-radius:var(--r-inner);
   border:0.32px solid var(--field-line);
   background:var(--control-2);
@@ -869,7 +869,7 @@ button,input{font:inherit}
 }
 
 .motionControlRow{align-items:center}
-.motionRangeWrap{display:flex;align-items:center;justify-content:flex-end;gap:9.6px;min-width:184px}
+.motionRangeWrap{display:flex;align-items:center;justify-content:flex-end;gap:var(--ha-space-2);min-width:184px}
 .motionRangeWrap input{width:128px}
 .motionRangeWrap span{color:var(--muted);min-width:51.2px;text-align:right}
 
@@ -880,7 +880,7 @@ button,input{font:inherit}
   position:fixed;
   inset:0;
   z-index:80;
-  padding:22.4px;
+  padding:var(--ha-space-6);
   background:var(--scrim);
   align-items:center;
   justify-content:center}
@@ -889,18 +889,18 @@ button,input{font:inherit}
   width:min(448px,100%);
   background:var(--card);
   border-radius:28.8px;
-  padding:22.4px;
+  padding:var(--ha-space-6);
   border-top:0.32px solid var(--line);
   border-left:0.32px solid var(--line);
   border-right:0.32px solid var(--line);
   border-bottom:0.16px solid var(--lineb)}
-.confirmActions{display:flex;justify-content:flex-end;align-items:center;gap:22.4px;margin-top:22.4px}
+.confirmActions{display:flex;justify-content:flex-end;align-items:center;gap:var(--ha-space-6);margin-top:var(--ha-space-6)}
 .holdDelete{
   position:relative;
   overflow:hidden;
   min-width:88px;
   min-height:41.6px;
-  padding:0 17.6px;
+  padding:0 var(--ha-space-4);
   border:0.8px solid var(--danger-line);
   border-radius:12.8px;
   background:var(--danger-bg);
@@ -911,7 +911,7 @@ button,input{font:inherit}
 .holdDelete.holding .holdDeleteLabel,.removeBtn.holding .removeLabel{color:#fff}
 
 /* NAV */
-.bottomNav{position:sticky;bottom:22.4px;display:flex;gap:22.4px;z-index:100;width:max-content;margin:-65.6px 0 0 22.4px}
+.bottomNav{position:sticky;bottom:22.4px;display:flex;gap:var(--ha-space-6);z-index:100;width:max-content;margin:-65.6px 0 0 var(--ha-space-6)}
 .navBtn{width:43.2px;height:43.2px;padding:0;border-radius:16px;background:var(--control);border:0.32px solid var(--line);color:var(--text)}
 .navBtn.active{background:var(--color-fill-selected);color:var(--color-text-on-selected)}
 
@@ -921,8 +921,8 @@ button,input{font:inherit}
   .timeTiles{grid-auto-flow:row;grid-template-columns:1fr}
 }
 @media(max-width:620px){.modal{width:100%;height:100%;max-height:100%}
-  #app{padding:0}.shell{border-radius:0}.view{padding:14.4px 14.4px 75.2px}.timerCard{min-height:224px}.digits{font-size:144px}
-  .modalBackdrop{padding:9.6px}.modal{height:100%}.modalStatic{padding:14.4px}.exerciseScroller{padding:3.2px 9.6px 14.4px 14.4px}
+  #app{padding:0}.shell{border-radius:0}.view{padding:var(--ha-space-4) var(--ha-space-4) 75.2px}.timerCard{min-height:224px}.digits{font-size:144px}
+  .modalBackdrop{padding:var(--ha-space-2)}.modal{height:100%}.modalStatic{padding:var(--ha-space-4)}.exerciseScroller{padding:var(--ha-space-1) var(--ha-space-2) var(--ha-space-4) var(--ha-space-4)}
 }
 
 /* buttons and fields share the control radius; segmented buttons and switches have their own shape */
@@ -932,14 +932,14 @@ button,input{font:inherit}
 
 .movementCreatorLaunch{
   display:flex;
-  gap:9.6px;
+  gap:var(--ha-space-2);
   align-items:center;
-  margin:3.2px 0 14.4px
+  margin:var(--ha-space-1) 0 14.4px
 }
 .movementCreatorOpen,
 .restAddBtn{
   min-height:35.2px;
-  padding:0 12.8px;
+  padding:0 var(--ha-space-3);
   border-radius:12.8px;
   cursor:pointer
 }
@@ -955,8 +955,8 @@ button,input{font:inherit}
 }
 .movementCreator{
   position:relative;
-  margin:0 0 14.4px;
-  padding:19.2px 22.4px;
+  margin:0 0 var(--ha-space-4);
+  padding:var(--ha-space-5) var(--ha-space-6);
   border-radius:22.4px;
   background:var(--card);
   border-top:0.32px solid var(--line);
@@ -969,7 +969,7 @@ button,input{font:inherit}
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:16px;
+  gap:var(--ha-space-4);
   margin-bottom:17.6px
 }
 .movementCreatorHead h3{
@@ -979,35 +979,35 @@ button,input{font:inherit}
 .movementCreatorFields{
   display:grid;
   grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);
-  gap:16px 19.2px}
+  gap:var(--ha-space-4) var(--ha-space-5)}
 .movementCreatorFields[hidden]{display:none!important}
 .movementCreatorFields>label{
   display:grid;
-  gap:6.4px;
+  gap:var(--ha-space-2);
   min-width:0;
   color:var(--text)}
 .movementTimingRow{
   grid-column:1/-1;
   display:grid;
   grid-template-columns:minmax(240px,352px) minmax(208px,1fr) auto;
-  gap:17.6px;
+  gap:var(--ha-space-4);
   align-items:end
 }
 .durationStack{
   display:grid;
-  gap:6.4px;
+  gap:var(--ha-space-2);
   color:var(--text)}
 .creatorDurationRow{
   display:grid;
   grid-template-columns:minmax(96px,1fr) minmax(104px,1fr);
-  gap:12.8px;
+  gap:var(--ha-space-3);
   align-items:center
 }
 .creatorNumber{width:100%;min-width:0}
 .creatorUnitSelect{
   min-height:41.6px;
   width:100%;
-  padding:0 11.2px;
+  padding:0 var(--ha-space-3);
   border-radius:12.8px;
   border:0.32px solid var(--field-line);
   background:var(--input);
@@ -1017,7 +1017,7 @@ button,input{font:inherit}
 .globalTimingToggle{
   display:flex!important;
   align-items:center;
-  gap:8px!important;
+  gap:var(--ha-space-2)!important;
   min-height:41.6px;
   cursor:pointer;
   color:var(--text)!important;
@@ -1075,8 +1075,8 @@ button,input{font:inherit}
 }
 .moveKindBadge{
   display:inline-flex;
-  margin-left:6.4px;
-  padding:2.4px 5.6px;
+  margin-left:var(--ha-space-2);
+  padding:var(--ha-space-1) var(--ha-space-1);
   border:0.8px solid var(--field-line);
   border-radius:799.2px;
   color:var(--muted);
@@ -1088,12 +1088,12 @@ button,input{font:inherit}
     grid-template-columns:1fr;
     padding-right:0
   }
-  .movementCreatorClose{position:static;margin-left:auto;display:block;margin-bottom:12.8px}
+  .movementCreatorClose{position:static;margin-left:auto;display:block;margin-bottom:var(--ha-space-3)}
 }
 
 .createMoveOptions{
-  margin:0 0 14.4px;
-  padding:14.4px;
+  margin:0 0 var(--ha-space-4);
+  padding:var(--ha-space-4);
   border-radius:19.2px;
   background:var(--card2);
   border:0.32px solid var(--line)
@@ -1111,7 +1111,7 @@ button,input{font:inherit}
 }
 .createPresetBtn{
   min-height:60.8px;
-  padding:11.2px 12.8px;
+  padding:var(--ha-space-3) var(--ha-space-3);
   border-radius:14.4px;
   border:0.8px solid var(--field-line);
   background:transparent;
@@ -1120,7 +1120,7 @@ button,input{font:inherit}
   cursor:pointer
 }
 .createPresetBtn strong{display:block}
-.createPresetBtn span{display:block;color:var(--muted);margin-top:3.2px}
+.createPresetBtn span{display:block;color:var(--muted);margin-top:var(--ha-space-1)}
 .createPresetBtn.active{
   background:var(--bright);
   color:var(--on-bright);
@@ -1130,24 +1130,24 @@ button,input{font:inherit}
 .createExtras{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
+  gap:var(--ha-space-2);
   margin-top:9.6px
 }
 .createExtraToggle{
   display:flex;
   align-items:flex-start;
-  gap:8px;
-  padding:9.6px 11.2px;
+  gap:var(--ha-space-2);
+  padding:var(--ha-space-2) var(--ha-space-3);
   border:0.8px solid var(--field-line);
   border-radius:14.4px;
   cursor:pointer
 }
-.createExtraToggle input{margin-top:2.4px}
+.createExtraToggle input{margin-top:var(--ha-space-1)}
 .createExtraToggle span{display:grid;gap:2.4px}
 .createExtraToggle small{color:var(--muted)}
 .creatorUnitSelect{
   min-height:41.6px;
-  padding:0 9.6px;
+  padding:0 var(--ha-space-2);
   border-radius:12.8px;
   border:0.32px solid var(--field-line);
   background:var(--input);
@@ -1161,7 +1161,7 @@ button,input{font:inherit}
   display:inline-flex!important;
   grid-template-columns:none!important;
   align-items:center;
-  gap:5.6px!important;
+  gap:var(--ha-space-1)!important;
   color:var(--text)!important;
   white-space:nowrap
 }
@@ -1170,14 +1170,14 @@ button,input{font:inherit}
   min-height:41.6px;
   display:flex;
   align-items:center;
-  padding:0 11.2px;
+  padding:0 var(--ha-space-3);
   border-radius:12.8px;
   border:0.32px solid var(--field-line);
   background:var(--control-2);
   color:var(--muted)}
 
 
-.createFlow{display:grid;gap:9.6px;padding:3.2px 0 8px}
+.createFlow{display:grid;gap:var(--ha-space-2);padding:var(--ha-space-1) 0 var(--ha-space-2)}
 .createFlow[hidden]{display:none}
 .createStep{
   border-radius:22.4px;
@@ -1191,19 +1191,19 @@ button,input{font:inherit}
 .createStepHeader{
   width:100%;
   min-height:57.6px;
-  padding:14.4px 17.6px;
+  padding:var(--ha-space-4) var(--ha-space-4);
   border:0;
   background:transparent;
   color:var(--text);
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:19.2px;
+  gap:var(--ha-space-5);
   text-align:left;
   cursor:pointer
 }
 .createStepHeader:disabled{cursor:not-allowed;opacity:.42}
-.createStepIdentity{display:flex;align-items:center;gap:9.6px}
+.createStepIdentity{display:flex;align-items:center;gap:var(--ha-space-2)}
 .createStepNumber{
   width:22.4px;height:22.4px;border-radius:799.2px;
   display:grid;place-items:center;
@@ -1216,11 +1216,11 @@ button,input{font:inherit}
 }
 .createStepBody{
   display:none;
-  padding:0 14.4px 14.4px
+  padding:0 var(--ha-space-4) 14.4px
 }
 .createStep.active .createStepBody{display:block}
 .createStep.active .createStepHeader{border-bottom:0.32px solid var(--divider)}
-.createStepSlot{display:grid;gap:11.2px}
+.createStepSlot{display:grid;gap:var(--ha-space-3)}
 .createStepFooter{
   display:flex;
   justify-content:flex-end;
@@ -1231,7 +1231,7 @@ button,input{font:inherit}
 /* Creation begins with sequence structure, not timing. */
 .modal.createMode .movementTimingRow{display:none}
 .modal.createMode .movementCreator{
-  margin-bottom:8px}
+  margin-bottom:var(--ha-space-2)}
 .modal.createMode .movementCreatorFields{
   grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)
 }
@@ -1239,10 +1239,10 @@ button,input{font:inherit}
   grid-template-columns:1fr
 }
 .modal.createMode .movementCreatorLaunch{margin-top:0}
-.modal.createMode .sectionTitle{margin-top:9.6px}
+.modal.createMode .sectionTitle{margin-top:var(--ha-space-2)}
 
 /* In create mode timing is its own step, so the static area stays compact. */
-.modal.createMode .modalStatic{padding-bottom:14.4px}
+.modal.createMode .modalStatic{padding-bottom:var(--ha-space-4)}
 
 /* The normal edit flow keeps its established layout. */
 .modal:not(.createMode) .createFlow{display:none!important}
@@ -1259,13 +1259,13 @@ button,input{font:inherit}
 
 
 .modal:not(.createMode) .movementCreatorLaunch{
-  margin-top:25.6px}
+  margin-top:var(--ha-space-6)}
 
 
 .testingFeedbackThanks{
   grid-area:feedback;
   min-height:176px;
-  padding:19.2px;
+  padding:var(--ha-space-5);
   border:0.32px solid var(--line);
   border-radius:16px;
   background:#252525;
@@ -1293,14 +1293,14 @@ button,input{font:inherit}
 :host(:fullscreen){overflow:auto;width:100vw;height:100vh}
 
 .entitySelect{max-width:min(256px,36.8vw);text-overflow:ellipsis;field-sizing:content}
-.integration .status code{padding:0.8px 4.8px;border-radius:4.8px;background:var(--wash-2)}
+.integration .status code{padding:0.8px var(--ha-space-1);border-radius:4.8px;background:var(--wash-2)}
 .integration .pill[disabled]{cursor:default;opacity:.7}
 /* remote / controller focus */
 #app :focus{outline:none}
 #app :focus-visible{outline:2.4px solid var(--primary);outline-offset:2.4px}
 #app .workoutPanel:focus-visible{outline-offset:-2.4px}
 
-@media(max-width:620px){.bottomNav{margin-left:14.4px}}
+@media(max-width:620px){.bottomNav{margin-left:var(--ha-space-4)}}
 .shell:has(.countdown.active) .bottomNav{visibility:hidden}
 /* phone: every swipe card is full width, so show its details even when not selected */
 @media(max-width:900px){
@@ -1311,27 +1311,27 @@ button,input{font:inherit}
 /* ---- check-in: mood + energy ---- */
 
 /* ---- movement & you ---- */
-.insightCard{display:grid;gap:22.4px}
-.day{display:grid;gap:6.4px;justify-items:center}
+.insightCard{display:grid;gap:var(--ha-space-6)}
+.day{display:grid;gap:var(--ha-space-2);justify-items:center}
 
 /* ---- check-in popup ---- */
 .checkinBackdrop{z-index:160}
 .checkinCard{width:min(576px,100%)}
-.checkinCard .sub{margin-top:8px}
-.checkinSliders{display:grid;gap:11.2px;margin-top:19.2px}
+.checkinCard .sub{margin-top:var(--ha-space-2)}
+.checkinSliders{display:grid;gap:var(--ha-space-3);margin-top:var(--ha-space-5)}
 .checkinTile{min-height:0;gap:var(--inset);border:0}
-.scaleEnds{display:flex;justify-content:space-between;margin-top:6.4px;color:var(--muted)}
+.scaleEnds{display:flex;justify-content:space-between;margin-top:var(--ha-space-2);color:var(--muted)}
 .rangeTrack:focus-within{outline:2.4px solid var(--primary);outline-offset:2.4px}
 
 
 /* ---- side tab ---- */
 .checkinTab{
   position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:120;
-  display:flex;flex-direction:column;align-items:center;gap:4px;
-  padding:16px 4px;border:0.32px solid var(--line);border-right:0;
+  display:flex;flex-direction:column;align-items:center;gap:var(--ha-space-1);
+  padding:var(--ha-space-4) var(--ha-space-1);border:0.32px solid var(--line);border-right:0;
   border-radius:var(--r-fine) 0 0 var(--r-fine)!important;background:var(--control);color:var(--text);cursor:pointer;
   transition:padding .18s ease,background .18s ease}
-.checkinTab:hover{padding-right:12.8px}
+.checkinTab:hover{padding-right:var(--ha-space-3)}
 .checkinTabIcon{font-size:16px;line-height:1}
 .checkinTabLabel{writing-mode:vertical-rl;transform:rotate(180deg)}
 .checkinBadge{position:absolute;top:8px;left:8px;width:8px;height:8px;border-radius:50%;background:var(--secondary);box-shadow:0 0 0 2.4px var(--control),0 0 9.6px color-mix(in srgb,var(--secondary) 70%,transparent);animation:checkinPulse 1.8s ease-in-out infinite}
@@ -1341,16 +1341,16 @@ button,input{font:inherit}
 #app.light .checkinBadge{box-shadow:0 0 0 2.4px var(--color-bg-ground),0 0 9.6px color-mix(in srgb,var(--primary) 50%,transparent)}
 
 /* ---- how you've felt this week ---- */
-.feelSection{grid-column:span 12;margin-top:16px}
-.feelCard{display:grid;gap:19.2px}
-.feelTop{display:grid;grid-template-columns:minmax(0,1fr) minmax(208px,336px);gap:22.4px;align-items:end}
-.feelDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.feelDay{min-height:0;gap:9.6px}
+.feelSection{grid-column:span 12;margin-top:var(--ha-space-4)}
+.feelCard{display:grid;gap:var(--ha-space-5)}
+.feelTop{display:grid;grid-template-columns:minmax(0,1fr) minmax(208px,336px);gap:var(--ha-space-6);align-items:end}
+.feelDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--ha-space-2)}
+.feelDay{min-height:0;gap:var(--ha-space-2)}
 .feelDay.future{opacity:.4}
 .feelDay.today{box-shadow:inset 0 0 0 0.8px var(--today-ring)}
 .feelDots{font-size:6.4px;letter-spacing:1.6px;color:var(--muted)}
-.feelMeter{display:grid;gap:4.8px}
-.feelMeterTop{display:flex;justify-content:space-between;gap:6.4px;color:var(--muted)}
+.feelMeter{display:grid;gap:var(--ha-space-1)}
+.feelMeterTop{display:flex;justify-content:space-between;gap:var(--ha-space-2);color:var(--muted)}
 .feelMeterTop span:last-child{color:var(--text)}
 .feelTrack{height:6.4px;border-radius:799.2px;background:var(--wash-2);overflow:hidden}
 .feelTrack span{display:block;height:100%;border-radius:799.2px}
@@ -1386,25 +1386,25 @@ button,input{font:inherit}
 /* ---- Apple Health help ---- */
 .helpCard .helpSteps,.helpCard .helpNote{max-width:688px}
 .helpCard .note{margin:0}
-.helpSteps{margin:19.2px 0 0;padding:0;list-style:none;counter-reset:help;display:grid;gap:9.6px}
-.helpSteps li{counter-increment:help;display:grid;gap:4.8px;position:relative;padding:14.4px 16px 14.4px 52.8px;border-radius:20.8px;background:var(--tile);color:var(--muted)}
+.helpSteps{margin:var(--ha-space-5) 0 0;padding:0;list-style:none;counter-reset:help;display:grid;gap:var(--ha-space-2)}
+.helpSteps li{counter-increment:help;display:grid;gap:var(--ha-space-1);position:relative;padding:var(--ha-space-4) var(--ha-space-4) var(--ha-space-4) var(--ha-space-12);border-radius:20.8px;background:var(--tile);color:var(--muted)}
 .helpSteps li::before{content:counter(help);position:absolute;left:14.4px;top:12.8px;width:25.6px;height:25.6px;border-radius:9.6px;display:grid;place-items:center;background:var(--icon-bg);color:var(--text)}
 .helpSteps strong{color:var(--text)}
 .helpSteps b,.helpNote b{color:var(--text)}
-.helpCard code{padding:0.8px 4.8px;border-radius:4.8px;background:var(--wash-2)}
-.helpNote{display:grid;gap:3.2px;margin-top:9.6px;padding:12.8px 16px;border-radius:17.6px;border:0.32px solid var(--field-line);color:var(--muted)}
+.helpCard code{padding:0.8px var(--ha-space-1);border-radius:4.8px;background:var(--wash-2)}
+.helpNote{display:grid;gap:var(--ha-space-1);margin-top:var(--ha-space-2);padding:var(--ha-space-3) var(--ha-space-4);border-radius:17.6px;border:0.32px solid var(--field-line);color:var(--muted)}
 .helpNote strong{color:var(--text)}
-.rowLabel{grid-column:1/-1;margin-top:16px;margin-bottom:-8px}
+.rowLabel{grid-column:1/-1;margin-top:var(--ha-space-4);margin-bottom:calc(-1 * var(--ha-space-2))}
 
 /* ---- check-in tab: peek with countdown ---- */
 .checkinTab{flex-direction:row;align-items:center;gap:0}
-.checkinTabMain{display:flex;flex-direction:column;align-items:center;gap:4px}
+.checkinTabMain{display:flex;flex-direction:column;align-items:center;gap:var(--ha-space-1)}
 .checkinPeek{
-  display:grid;gap:3.2px;justify-items:start;white-space:nowrap;overflow:hidden;
+  display:grid;gap:var(--ha-space-1);justify-items:start;white-space:nowrap;overflow:hidden;
   max-width:0;opacity:0;margin-right:0;
   transition:max-width .32s cubic-bezier(.2,1.2,.4,1),opacity .2s ease,margin-right .32s ease}
-.checkinTab.peek{padding-left:17.6px;opacity:1}
-.checkinTab.peek .checkinPeek{max-width:176px;opacity:1;margin-right:14.4px}
+.checkinTab.peek{padding-left:var(--ha-space-4);opacity:1}
+.checkinTab.peek .checkinPeek{max-width:176px;opacity:1;margin-right:var(--ha-space-4)}
 .peekCountdown{font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .peekAt{color:var(--muted)}
 @media (prefers-reduced-motion: reduce){.checkinPeek{transition:none}}
@@ -1438,11 +1438,11 @@ button,input{font:inherit}
   --t-tile-title:14px;--lh-tile-title:20px;
   --t-tile-detail:16px;--lh-tile-detail:20px;
   /* Shapes: HomeCore final spacing (Figma Components → "HomeCore FINAL", 353:9153), the same on every screen size.
-     One inset of 10 around cards and inside tiles · card 34 = tile 24 + inset 10 · icon 16 · segments sit 4 inside a track: fine 12 = inner 16 − 4 */
-  --inset:10px;
+     Spacing on Home Assistant's 4px tokens (--ha-space-*, 2 Dec): cards and gaps 12 (--inset), tiles 8 inside (so a tile stays 60 and its content sits 20 in, as before); corners unchanged (card 34 = tile 24 + 10) · icon 16 · segments sit 4 inside a track: fine 12 = inner 16 − 4 */
+  --inset:var(--ha-space-3);
   --r-card:34px;--r-tile:24px;--r-inner:16px;--r-fine:12px;
   --tile-min:60px;--chip-size:40px;--glyph-size:34px;
-  --gutter:22px;--grid-gap:16px;
+  --gutter:var(--ha-space-6);--grid-gap:var(--ha-space-4);
 }
 @media(max-width:620px){:host{
   --t-display:46px;--t-title:20px;--t-value:20px;--t-section:16px;
@@ -1463,7 +1463,7 @@ button,input{font:inherit}
   font-size:var(--t-title);font-weight:var(--w-medium);font-style:italic;line-height:var(--lh-title);letter-spacing:-.03em}
 /* Card/Title: card header titles, trimmed to the letters so spacing is measured to what you see */
 .activityTitle{font-size:var(--t-card-title);font-weight:var(--w-medium);font-style:italic;line-height:1.1;letter-spacing:-.02em;text-box:trim-both cap alphabetic}
-.paneTitle{margin:0 0 10px}
+.paneTitle{margin:0 0 var(--ha-space-3)}
 
 /* Value */
 .activityRowMeta,.nextName,.upcomingName,.editNameInput,.videoClock{
@@ -1507,30 +1507,30 @@ button,input{font:inherit}
 /* ---- phones: cards run edge to edge (rounded corners kept), tighter spacing ---- */
 @media(max-width:620px){
   .view{padding-left:0;padding-right:0}
-  .settingsHeader,.sessionHead,.sessionControlRow{margin-left:16px;margin-right:16px}
-  .tabs.rubberTabs{margin-left:16px}
-  .sectionLabel,.rowLabel{margin-left:16px}
+  .settingsHeader,.sessionHead,.sessionControlRow{margin-left:var(--ha-space-4);margin-right:var(--ha-space-4)}
+  .tabs.rubberTabs{margin-left:var(--ha-space-4)}
+  .sectionLabel,.rowLabel{margin-left:var(--ha-space-4)}
 
   /* tighter stacking */
-  .grid{gap:8px}
-  .rowLabel,.feelSection{margin-top:16px}
-  .rowLabel{margin-bottom:-4px}
-  .sectionLabel{margin-bottom:8px}
+  .grid{gap:var(--ha-space-2)}
+  .rowLabel,.feelSection{margin-top:var(--ha-space-4)}
+  .rowLabel{margin-bottom:calc(-1 * var(--ha-space-1))}
+  .sectionLabel{margin-bottom:var(--ha-space-2)}
 
   /* each move card fills the screen; swipe between them */
-  .workoutGallery{gap:8px}
+  .workoutGallery{gap:var(--ha-space-2)}
   .workoutPanel,.workoutPanel.active{flex:0 0 100%;min-width:100%}
   .workoutPanel.addPanel{flex:0 0 100%;min-width:100%;min-height:120px}
 
   /* less padding inside cards */
-  .card,.workoutPanel,.timerCard,.movementCard,.nextCard,.upcomingCard,.confirmCard{padding:16px}
-  .activityRows,.insightCard,.feelCard{gap:8px}
-  .activityRow{padding:10px 12px}
-  .weekChip{padding:10px 12px}
-  .feelDays{gap:8px}
-  .workGrid{gap:8px;margin-top:8px}
-  .nextWrap,.sessionControlRow{margin-top:8px}
-  .upcomingList{gap:8px}
+  .card,.workoutPanel,.timerCard,.movementCard,.nextCard,.upcomingCard,.confirmCard{padding:var(--ha-space-4)}
+  .activityRows,.insightCard,.feelCard{gap:var(--ha-space-2)}
+  .activityRow{padding:var(--ha-space-3) var(--ha-space-3)}
+  .weekChip{padding:var(--ha-space-3) var(--ha-space-3)}
+  .feelDays{gap:var(--ha-space-2)}
+  .workGrid{gap:var(--ha-space-2);margin-top:var(--ha-space-2)}
+  .nextWrap,.sessionControlRow{margin-top:var(--ha-space-2)}
+  .upcomingList{gap:var(--ha-space-2)}
 }
 .tabs.rubberTabs .tab{white-space:nowrap}
 @media(max-width:620px){
@@ -1547,30 +1547,30 @@ button,input{font:inherit}
 @media(max-width:1200px) and (min-width:901px){.timeTiles{grid-auto-flow:row;grid-template-columns:repeat(2,1fr)}}
 
 /* in-move header: step/round line sits under the activity name */
-#stepLabel{margin-top:9.6px}
-#exerciseMeta{margin-top:4px}
+#stepLabel{margin-top:var(--ha-space-2)}
+#exerciseMeta{margin-top:var(--ha-space-1)}
 
 /* ---- edit move: reorder handle, tap-to-remove, toast above popups ---- */
-.moveRow{justify-content:flex-start;gap:12.8px}
+.moveRow{justify-content:flex-start;gap:var(--ha-space-3)}
 .moveText{flex:1;min-width:0}
-.moveActions{display:flex;gap:6.4px;flex:0 0 auto}
-.dragHandle{flex:0 0 auto;display:grid;place-items:center;width:32px;height:40px;margin:-8px 0 -8px -9.6px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:grab;touch-action:none}
+.moveActions{display:flex;gap:var(--ha-space-2);flex:0 0 auto}
+.dragHandle{flex:0 0 auto;display:grid;place-items:center;width:32px;height:40px;margin:calc(-1 * var(--ha-space-2)) 0 calc(-1 * var(--ha-space-2)) calc(-1 * var(--ha-space-2));padding:0;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:grab;touch-action:none}
 .dragHandle:hover{background:var(--hover);color:var(--text)}
 .moveRow.dragging{box-shadow:0 10px 30px var(--lift),inset 0 0 0 1.5px var(--primary);position:relative;z-index:2}
 .moveRow.dragging .dragHandle{cursor:grabbing;color:var(--text)}
 .removeBtn:hover,.hideBtn:hover{border-color:var(--muted)}
-.toast{position:fixed;z-index:400;display:flex;align-items:center;gap:12.8px}
+.toast{position:fixed;z-index:400;display:flex;align-items:center;gap:var(--ha-space-3)}
 .toast.withAction{pointer-events:auto}
 .toastAction{border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* ---- edit move: two columns on desktop/TV — movements left, setup right ---- */
-.modalTop{flex:0 0 auto;padding:22px 22px 0}
-.modalTop .modalHead{margin-bottom:0;padding-bottom:16px}
+.modalTop{flex:0 0 auto;padding:var(--ha-space-6) var(--ha-space-6) 0}
+.modalTop .modalHead{margin-bottom:0;padding-bottom:var(--ha-space-4)}
 @media(min-width:901px){
   .modal:not(.createMode){display:grid;grid-template-columns:minmax(340px,420px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
   .modal:not(.createMode) .modalTop{grid-column:1/-1;border-bottom:0.32px solid var(--divider)}
   .modal:not(.createMode) .modalStatic{grid-column:1;grid-row:2;overflow-y:auto;border-bottom:0;border-right:0.32px solid var(--divider)}
-  .modal:not(.createMode) .exerciseScroller{grid-column:2;grid-row:2;border-top:0;padding-top:12px}
+  .modal:not(.createMode) .exerciseScroller{grid-column:2;grid-row:2;border-top:0;padding-top:var(--ha-space-3)}
   .modal:not(.createMode) .timeTiles{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
 }
 
@@ -1583,15 +1583,15 @@ button,input{font:inherit}
 .moveRow.dragging{box-shadow:0 18px 40px var(--lift),inset 0 0 0 1.5px var(--primary);z-index:3;transform-origin:center}
 
 /* ---- edit a movement in place ---- */
-.moveRow.editing{display:block;padding:16px;box-shadow:inset 0 0 0 1.5px var(--primary)}
-.moveEditForm{display:grid;gap:14.4px}
-.moveEditFields{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12.8px}
-.moveEditForm label:not(.globalTimingToggle){display:grid;gap:6.4px;min-width:0}
+.moveRow.editing{display:block;padding:var(--ha-space-4);box-shadow:inset 0 0 0 1.5px var(--primary)}
+.moveEditForm{display:grid;gap:var(--ha-space-4)}
+.moveEditFields{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--ha-space-3)}
+.moveEditForm label:not(.globalTimingToggle){display:grid;gap:var(--ha-space-2);min-width:0}
 .moveEditForm .addInput{width:100%;min-width:0}
-.moveEditTiming{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12.8px}
-.moveEditTiming .creatorDurationRow{display:grid;grid-template-columns:96px 128px;gap:9.6px}
+.moveEditTiming{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ha-space-3)}
+.moveEditTiming .creatorDurationRow{display:grid;grid-template-columns:96px 128px;gap:var(--ha-space-2)}
 .creatorDurationRow.isDisabled{opacity:.38}
-.moveEditActions{display:flex;justify-content:flex-end;align-items:center;gap:22.4px}
+.moveEditActions{display:flex;justify-content:flex-end;align-items:center;gap:var(--ha-space-6)}
 @media(max-width:620px){.moveEditFields{grid-template-columns:1fr}}
 
 /* ---- light theme: timer digits stay solid ink (the dark theme's inverted blend turns brown on blue) ---- */
@@ -1603,12 +1603,12 @@ button,input{font:inherit}
 
 /* ---- drag Add movement / Add rest into the list ---- */
 .moveList{display:flex;flex-direction:column}
-.movementCreatorOpen,.restAddBtn{display:inline-flex;align-items:center;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
+.movementCreatorOpen,.restAddBtn{display:inline-flex;align-items:center;gap:var(--ha-space-2);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
   transition:transform .42s cubic-bezier(.34,1.46,.64,1),opacity .2s ease}
 .movementCreatorOpen svg,.restAddBtn svg{width:14px;height:14px;margin-left:-3px;opacity:.55;flex:0 0 auto}
 .movementCreatorOpen.lifting,.restAddBtn.lifting{transform:scale(.92);opacity:.4;cursor:grabbing;transition:transform .16s ease,opacity .16s ease}
 .addGhost{position:fixed;left:0;top:0;z-index:20;pointer-events:none;box-sizing:border-box;
-  display:flex;align-items:center;gap:8px;padding:0 12.8px;overflow:hidden;white-space:nowrap;
+  display:flex;align-items:center;gap:var(--ha-space-2);padding:0 var(--ha-space-3);overflow:hidden;white-space:nowrap;
   border-radius:12px;background:var(--bright);color:var(--on-bright);box-shadow:0 12px 30px var(--lift);will-change:transform;
   transition:width .4s cubic-bezier(.34,1.46,.64,1),height .4s cubic-bezier(.34,1.46,.64,1),border-radius .3s ease,
     padding .3s ease,background .2s ease,color .2s ease,box-shadow .25s ease,opacity .18s ease}
@@ -1617,12 +1617,12 @@ button,input{font:inherit}
 .addGhostGrip svg{width:14px;height:14px;transition:width .3s ease,height .3s ease}
 .addGhostText{display:grid;min-width:0}
 .addGhostText small{color:var(--muted);max-height:0;opacity:0;transition:max-height .3s ease,opacity .2s ease}
-.addGhost.overList{border-radius:20.8px;gap:12.8px;padding:0 22.4px 0 12.8px;background:var(--row);color:var(--text);
+.addGhost.overList{border-radius:20.8px;gap:var(--ha-space-3);padding:0 var(--ha-space-6) 0 var(--ha-space-3);background:var(--row);color:var(--text);
   box-shadow:inset 0 0 0 1.5px var(--primary),0 16px 36px var(--lift)}
 .addGhost.overList .addGhostGrip svg{width:18px;height:18px}
-.addGhost.overList .addGhostText small{max-height:20px;opacity:1;margin-top:4px}
+.addGhost.overList .addGhostText small{max-height:20px;opacity:1;margin-top:var(--ha-space-1)}
 .addGhost.leaving{opacity:0}
-.dropSlot{flex:0 0 auto;height:0;margin-top:-8px;border-radius:20.8px;
+.dropSlot{flex:0 0 auto;height:0;margin-top:calc(-1 * var(--ha-space-2));border-radius:20.8px;
   background:color-mix(in srgb,var(--primary) 9%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--primary) 40%,transparent);
   transition:height .42s cubic-bezier(.34,1.46,.64,1),margin-top .42s cubic-bezier(.34,1.46,.64,1),opacity .2s ease}
 .dropSlot.leaving{opacity:0;transition:height .26s cubic-bezier(.4,0,.2,1),margin-top .26s cubic-bezier(.4,0,.2,1),opacity .16s ease}
@@ -1660,28 +1660,28 @@ button,input{font:inherit}
 @media (prefers-reduced-motion: reduce){.workGrid,.timerCard{transition:none}}
 
 /* ---- Settings: second line on phones, per type ---- */
-.metaCard{margin-top:16px}
-.metaFilters{display:flex;flex-wrap:wrap;gap:9.6px;align-items:center;margin:14.4px 0 11.2px}
+.metaCard{margin-top:var(--ha-space-4)}
+.metaFilters{display:flex;flex-wrap:wrap;gap:var(--ha-space-2);align-items:center;margin:var(--ha-space-4) 0 var(--ha-space-3)}
 .metaSearch{flex:1 1 200px;min-width:0}
-.metaKinds{display:flex;flex-wrap:wrap;gap:6.4px}
-.kindChip{min-height:32px;padding:0 11.2px;border:0.32px solid var(--field-line);border-radius:12px;background:var(--control-2);color:var(--text);cursor:pointer}
+.metaKinds{display:flex;flex-wrap:wrap;gap:var(--ha-space-2)}
+.kindChip{min-height:32px;padding:0 var(--ha-space-3);border:0.32px solid var(--field-line);border-radius:12px;background:var(--control-2);color:var(--text);cursor:pointer}
 .kindChip.active{background:var(--bright);color:var(--on-bright);border-color:var(--bright)}
 /* tables sit on the page, not on a card; the outer columns line up with the heading */
 .metaTableWrap{overflow-x:auto}
 .metaTable{width:100%;border-collapse:collapse}
-.metaTable th{text-align:left;color:var(--muted);padding:12px 16px;border-bottom:0.32px solid var(--divider);text-transform:uppercase;letter-spacing:.1em}
-.metaTable td{padding:12px 16px;border-top:0.32px solid var(--divider);vertical-align:middle;color:var(--soft)}
+.metaTable th{text-align:left;color:var(--muted);padding:var(--ha-space-3);border-bottom:0.32px solid var(--divider);text-transform:uppercase;letter-spacing:.1em}
+.metaTable td{padding:var(--ha-space-3);border-top:0.32px solid var(--divider);vertical-align:middle;color:var(--soft)}
 .metaTable tbody tr:first-child td{border-top:0}
-.metaTable :is(th,td):first-child{padding-left:4px}
-.metaTable :is(th,td):last-child{padding-right:4px}
+.metaTable :is(th,td):first-child{padding-left:var(--ha-space-1)}
+.metaTable :is(th,td):last-child{padding-right:var(--ha-space-1)}
 .metaTable .metaSwitchCol{width:1%;white-space:nowrap;text-align:right}
 .metaTable .metaSwitchCol .switch{display:inline-block;vertical-align:middle}
 .metaType{color:var(--text)}
 .metaTable tr.off .metaType{color:var(--muted)}
-.metaSub{display:none;margin-top:2px;color:var(--muted)}
+.metaSub{display:none;margin-top:var(--ha-space-1);color:var(--muted)}
 .metaEmpty td{text-align:center;color:var(--muted)}
-.metaBulk{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:11.2px}
-.metaBulkActions{display:flex;gap:22.4px}
+.metaBulk{display:flex;justify-content:space-between;align-items:center;gap:var(--ha-space-3);flex-wrap:wrap;margin-top:var(--ha-space-3)}
+.metaBulkActions{display:flex;gap:var(--ha-space-6)}
 @media(max-width:620px){.metaKindCol,.metaUsedCol{display:none}.metaSub{display:block}}
 /* phones: types switched off in Settings drop their second line to save space */
 @media(max-width:620px){.moveRow.noMeta .moveMeta,.upcomingCard.noMeta .upcomingMeta,.nextCard.noMeta #nextMeta{display:none}}
@@ -1689,7 +1689,7 @@ button,input{font:inherit}
 /* ---- phones: clean rows, a + button, and a bottom sheet for editing ---- */
 .setupSummary,.addFab{display:none}
 .modal{position:relative}
-.setupSummary{align-items:center;justify-content:space-between;gap:12px;width:100%;margin:6.4px 0 4px;padding:12px 14px;border:0;border-radius:20.8px;background:var(--tile);color:var(--text);text-align:left;cursor:pointer}
+.setupSummary{align-items:center;justify-content:space-between;gap:var(--ha-space-3);width:100%;margin:var(--ha-space-2) 0 var(--ha-space-1);padding:var(--ha-space-3) var(--ha-space-3);border:0;border-radius:20.8px;background:var(--tile);color:var(--text);text-align:left;cursor:pointer}
 .setupSummaryText{display:grid;gap:2px;min-width:0}
 .setupSummaryText small{color:var(--muted)}
 .setupSummaryAction{flex:0 0 auto;color:var(--muted)}
@@ -1697,29 +1697,29 @@ button,input{font:inherit}
 .addFab{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:12;place-items:center;width:56px;height:56px;padding:0;border:0;background:var(--bright);color:var(--on-bright);font-size:30px;font-weight:300;line-height:1;box-shadow:0 10px 24px var(--lift);cursor:pointer}
 .sheetScrim{position:absolute;inset:0;z-index:30;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .25s ease}
 .sheetScrim.open{opacity:1;pointer-events:auto}
-.sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;display:grid;gap:14px;max-height:88%;overflow-y:auto;overscroll-behavior:contain;
-  padding:10px 16px calc(22px + env(safe-area-inset-bottom,0px));border-radius:var(--r-card) var(--r-card) 0 0;background:var(--modal);
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;display:grid;gap:var(--ha-space-3);max-height:88%;overflow-y:auto;overscroll-behavior:contain;
+  padding:var(--ha-space-3) var(--ha-space-4) calc(22px + env(safe-area-inset-bottom,0px));border-radius:var(--r-card) var(--r-card) 0 0;background:var(--modal);
   box-shadow:0 -0.5px 0 var(--divider),0 -18px 40px var(--lift);transform:translateY(105%);visibility:hidden;
   transition:transform .42s cubic-bezier(.2,.9,.25,1.06),visibility 0s linear .42s}
 .sheet.open{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.2,.9,.25,1.06)}
 .sheetGrab{justify-self:center;width:38px;height:5px;border-radius:99px;background:var(--field-line)}
 .sheetTitle{margin:0}
 .sheet .moveRow.editing{display:block;padding:0;background:none;box-shadow:none;border-radius:0}
-.sheetActions{justify-content:space-between;flex-wrap:wrap;gap:12.8px}
-.sheetSecondary,.sheetPrimary{display:flex;align-items:center;gap:6.4px}
-.sheetPrimary{gap:22.4px;margin-left:auto}
-.sheetChoices{display:grid;gap:8px}
-.sheetChoice{display:flex;align-items:center;gap:14px;width:100%;padding:12px;border:0;border-radius:20.8px;background:var(--row);color:var(--text);text-align:left;cursor:pointer}
-.sheetChoice small{display:block;margin-top:2px;color:var(--muted)}
+.sheetActions{justify-content:space-between;flex-wrap:wrap;gap:var(--ha-space-3)}
+.sheetSecondary,.sheetPrimary{display:flex;align-items:center;gap:var(--ha-space-2)}
+.sheetPrimary{gap:var(--ha-space-6);margin-left:auto}
+.sheetChoices{display:grid;gap:var(--ha-space-2)}
+.sheetChoice{display:flex;align-items:center;gap:var(--ha-space-3);width:100%;padding:var(--ha-space-3);border:0;border-radius:20.8px;background:var(--row);color:var(--text);text-align:left;cursor:pointer}
+.sheetChoice small{display:block;margin-top:var(--ha-space-1);color:var(--muted)}
 .sheetSetup .modalStatic{padding:0;background:none;border:0;overflow:visible}
-.sheetDone{width:100%;margin-top:14.4px}
+.sheetDone{width:100%;margin-top:var(--ha-space-4)}
 /* the new step waiting above the list */
-.addGhostActions{display:none;align-items:center;gap:6.4px;margin-left:auto;flex:0 0 auto}
+.addGhostActions{display:none;align-items:center;gap:var(--ha-space-2);margin-left:auto;flex:0 0 auto}
 .addGhost.hovering{pointer-events:auto;cursor:grab;touch-action:none;animation:ghostWait 1.8s ease-in-out infinite}
 .addGhost.held{pointer-events:auto;cursor:grabbing;touch-action:none}
 .addGhost.hovering .addGhostActions{display:flex}
 .addGhost.rising{transition:transform .6s cubic-bezier(.34,1.46,.64,1),opacity .2s ease}
-.ghostDiscard{padding:0 10px}
+.ghostDiscard{padding:0 var(--ha-space-3)}
 @keyframes ghostWait{50%{box-shadow:inset 0 0 0 1.5px var(--primary),0 22px 44px var(--lift),0 0 0 5px color-mix(in srgb,var(--primary) 22%,transparent)}}
 @media(max-width:620px){
   .modal:not(.createMode)>.modalStatic{display:none}
@@ -1727,7 +1727,7 @@ button,input{font:inherit}
   .addFab{display:grid}
   .movementCreatorLaunch{display:none}
   .exerciseScroller{padding-bottom:104px}
-  .moveRow.phoneRow{gap:8px;min-height:60px;padding:12px 12px 12px 14px;cursor:pointer}
+  .moveRow.phoneRow{gap:var(--ha-space-2);min-height:60px;padding:var(--ha-space-3) var(--ha-space-3) var(--ha-space-3) var(--ha-space-3);cursor:pointer}
 }
 @media (prefers-reduced-motion: reduce){.sheet,.sheetScrim{transition:none}.addGhost.hovering{animation:none}}
 
@@ -1757,9 +1757,9 @@ button,input{font:inherit}
 
 /* tiles */
 .activityRow,.moveRow,.timeTile,.createPresetBtn,.createExtraToggle,.sheetChoice,.setupSummary{border-radius:var(--r-tile)}
-.activityRow,.moveRow{min-height:var(--tile-min);padding:var(--inset);gap:var(--inset)}
+.activityRow,.moveRow{min-height:var(--tile-min);padding:var(--ha-space-2);gap:var(--inset)}
 .activityRow{grid-template-columns:var(--chip-size) minmax(0,1fr)}
-.activityRows{gap:12px}
+.activityRows{gap:var(--ha-space-3)}
 .timeTile{padding:var(--inset);gap:var(--inset)}
 .timeHeader{gap:var(--inset)}
 .createPresetBtn,.createExtraToggle{padding:var(--inset)}
@@ -1776,8 +1776,8 @@ button,input{font:inherit}
 
 
 /* move rows */
-.moveRow.editing{padding:var(--inset)}
-.moveRow.phoneRow{min-height:0;padding:var(--inset);gap:var(--inset)}
+.moveRow.editing{padding:var(--ha-space-2)}
+.moveRow.phoneRow{min-height:0;padding:var(--ha-space-2);gap:var(--inset)}
 .dragHandle{width:var(--chip-size);height:var(--chip-size);margin:0;border-radius:var(--r-inner);background:var(--icon-bg);color:var(--muted)}
 .dragHandle svg{width:var(--glyph-size);height:var(--glyph-size)}
 .moveRow.restItem .dragHandle{background:transparent}
@@ -1786,10 +1786,10 @@ button,input{font:inherit}
 .addGhost.overList,.dropSlot{border-radius:var(--r-tile)}
 
 /* segmented control (Figma "Segmented control"): Edit | Hide | Delete on rows, tabs in Settings */
-.seg{display:flex;align-items:center;gap:4px;padding:4px;border-radius:var(--r-inner);background:var(--seg-bg);flex:0 0 auto}
-.segBtn{min-height:38px;padding:0 20px;border:0;border-radius:var(--r-fine);background:transparent;color:var(--text);cursor:pointer}
+.seg{display:flex;align-items:center;gap:var(--ha-space-1);padding:var(--ha-space-1);border-radius:var(--r-inner);background:var(--seg-bg);flex:0 0 auto}
+.segBtn{min-height:38px;padding:0 var(--ha-space-5);border:0;border-radius:var(--r-fine);background:transparent;color:var(--text);cursor:pointer}
 .segBtn:hover{background:var(--hover)}
-.moveActions.seg{gap:4px}
+.moveActions.seg{gap:var(--ha-space-1)}
 .moveActions .segBtn{min-width:100px}
 .moveActions .editBtn{background:var(--seg-on)}
 .moveActions .editBtn:hover{background:color-mix(in srgb,var(--seg-on) 88%,var(--text))}
@@ -1798,11 +1798,11 @@ button,input{font:inherit}
 .moveActions .removeBtn svg{display:block;width:24px;height:24px}
 .moveActions .removeFill{background:color-mix(in srgb,var(--on-danger-fill) 45%,transparent)}
 .moveActions .removeBtn.holding{color:#fff}
-@media(max-width:1100px){.moveActions .segBtn:not(.removeBtn){min-width:0;padding:0 14px}}
+@media(max-width:1100px){.moveActions .segBtn:not(.removeBtn){min-width:0;padding:0 var(--ha-space-4)}}
 
-.tabs.rubberTabs{padding:4px;gap:4px;border:0;border-radius:var(--r-inner);background:var(--seg-bg)}
+.tabs.rubberTabs{padding:var(--ha-space-1);gap:var(--ha-space-1);border:0;border-radius:var(--r-inner);background:var(--seg-bg)}
 .rubberIndicator{top:4px;left:4px;height:calc(100% - 8px);border-radius:var(--r-fine);background:var(--seg-on)}
-.tabs.rubberTabs .tab{min-height:38px;padding:0 20px}
+.tabs.rubberTabs .tab{min-height:38px;padding:0 var(--ha-space-5)}
 .tabs.rubberTabs .tab.active{color:var(--text)}
 #app.light .rubberIndicator{box-shadow:0 1px 3px var(--lift)}
 
@@ -1841,40 +1841,40 @@ button,input{font:inherit}
 .view{padding-left:var(--gutter);padding-right:var(--gutter)}
 .grid{gap:var(--grid-gap)}
 
-.setupCaption{display:block;padding:0 4px 8px;color:var(--muted);text-transform:uppercase}
+.setupCaption{display:block;padding:0 var(--ha-space-1) var(--ha-space-2);color:var(--muted);text-transform:uppercase}
 .setupGroup,#settingsView .integrationList,#settingsView .toggleList{display:grid;gap:0;border-radius:var(--r-tile);background:var(--group-bg);overflow:hidden}
-.setupRow,#settingsView .integration,#settingsView .toggleRow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 16px;border-radius:0;background:transparent}
+.setupRow,#settingsView .integration,#settingsView .toggleRow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--ha-space-4);min-height:56px;padding:var(--ha-space-3) var(--ha-space-4);border-radius:0;background:transparent}
 :is(.setupRow,#settingsView .integration,#settingsView .toggleRow):not([hidden])~:is(.setupRow,.integration,.toggleRow)::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--divider)}
-.setupRow.withSlider{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}
-.setupRowTop{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.setupRow.withSlider{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ha-space-3);align-items:stretch}
+.setupRowTop{display:flex;justify-content:space-between;align-items:center;gap:var(--ha-space-4)}
 .setupText{display:grid;gap:2px;min-width:0}
 .setupValue,#settingsView .status{color:var(--muted);margin-top:0;font-variant-numeric:tabular-nums}
 .setupRow .rangeTrack[hidden]{display:none}
 
 /* a slider in a setup row is a thin track with a knob, no box */
-.rangeTrack.setupSlider{height:28px;margin:0 2px;border:0;border-radius:0!important;background:transparent;overflow:visible}
+.rangeTrack.setupSlider{height:28px;margin:0 var(--ha-space-1);border:0;border-radius:0!important;background:transparent;overflow:visible}
 .rangeTrack.setupSlider::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;border-radius:99px;background:var(--track);transform:translateY(-50%)}
 .setupSlider .rangeFill{top:50%;bottom:auto;height:6px;border-radius:99px;transform:translateY(-50%)}
 .setupSlider .rangeFill::after{content:"";position:absolute;right:-11px;top:50%;width:22px;height:22px;border-radius:50%;background:var(--slider-fill);box-shadow:0 1px 4px var(--lift);transform:translateY(-50%)}
 .setupSlider:focus-within{outline:0}
 .setupSlider:focus-within .rangeFill::after{box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 45%,transparent)}
 
-.stepper{display:flex;align-items:center;gap:2px;padding:4px;border-radius:var(--r-inner);background:var(--seg-bg);flex:0 0 auto}
+.stepper{display:flex;align-items:center;gap:2px;padding:var(--ha-space-1);border-radius:var(--r-inner);background:var(--seg-bg);flex:0 0 auto}
 .stepBtn{width:36px;height:32px;padding:0;border:0;border-radius:var(--r-fine)!important;background:transparent;color:var(--text);font:600 18px/1 var(--font);cursor:pointer}
 .stepBtn:hover:not(:disabled){background:var(--hover)}
 .stepBtn:disabled{opacity:.35;cursor:default}
 .stepCount{min-width:24px;text-align:center;font:600 var(--t-strong)/1 var(--font);font-variant-numeric:tabular-nums}
 
 /* the move's setup column */
-.timeTiles.setupBlock,.modal:not(.createMode) .timeTiles.setupBlock{display:block;margin-bottom:12px}
-.editNameLabel{padding:0 4px}
-.routineSummary{margin:0 0 4px;padding:0 4px;background:none;border-radius:0;color:var(--muted)}
+.timeTiles.setupBlock,.modal:not(.createMode) .timeTiles.setupBlock{display:block;margin-bottom:var(--ha-space-3)}
+.editNameLabel{padding:0 var(--ha-space-1)}
+.routineSummary{margin:0 0 var(--ha-space-1);padding:0 var(--ha-space-1);background:none;border-radius:0;color:var(--muted)}
 
 /* Settings: plain sections — a heading, a sentence, then one group */
-#settingsView .card{display:grid;gap:12px;padding:0;border:0;border-radius:0;background:none}
-#settingsView .card+.card{margin-top:36px}
-#settingsView .paneTitle{margin:0 4px}
-#settingsView .note{margin:0 4px 4px}
+#settingsView .card{display:grid;gap:var(--ha-space-3);padding:0;border:0;border-radius:0;background:none}
+#settingsView .card+.card{margin-top:var(--ha-space-8)}
+#settingsView .paneTitle{margin:0 var(--ha-space-1)}
+#settingsView .note{margin:0 var(--ha-space-1) var(--ha-space-1)}
 #settingsView .integration>div:first-child,#settingsView .toggleRow>div:first-child{display:grid;gap:2px;min-width:0}
 #settingsView .helpSteps{gap:0;border-radius:var(--r-tile);background:var(--group-bg);overflow:hidden}
 #settingsView .helpSteps li{border-radius:0;background:transparent}
@@ -1898,20 +1898,20 @@ button,input{font:inherit}
 @media(max-width:900px){.activityCard,.insightCard,.weatherCard,.grid .insightCard{grid-column:auto}}
 
 /* Joint data: readings that belong to one dataset share one tile (Figma "Movement summary 2") */
-.jointRows{gap:0;padding:4px 0;border-radius:var(--r-tile);background:var(--tile)}
+.jointRows{gap:0;padding:var(--ha-space-1) 0;border-radius:var(--r-tile);background:var(--tile)}
 .jointRows>.activityRow{background:transparent}
 .insightCard .jointRows{flex:1;align-content:space-evenly}
 
 /* Weather card */
 .weatherCard{display:flex;flex-direction:column}
 .wxWide{flex:1;display:flex;flex-direction:column;gap:var(--inset)}
-.wxNow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.wxCurrent{display:flex;align-items:flex-start;gap:16px;min-width:0}
-.wxTempBlock{display:grid;gap:4px;min-width:0}
+.wxNow{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--ha-space-4)}
+.wxCurrent{display:flex;align-items:flex-start;gap:var(--ha-space-4);min-width:0}
+.wxTempBlock{display:grid;gap:var(--ha-space-1);min-width:0}
 .wxTemp{display:flex;align-items:flex-start;gap:2px}
 .wxPlace{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wxCondition{display:grid;gap:2px;padding:var(--inset);border-radius:var(--r-tile);background:var(--tile);flex:0 0 auto}
-.wxNoDays{flex:1;display:grid;place-items:center;padding:16px;border-radius:var(--r-tile);background:var(--tile);color:var(--muted)}
+.wxNoDays{flex:1;display:grid;place-items:center;padding:var(--ha-space-4);border-radius:var(--r-tile);background:var(--tile);color:var(--muted)}
 .wxIcon{position:relative;display:block;flex:0 0 auto;width:54px;height:54px;border-radius:var(--r-inner);background:var(--icon-bg);overflow:hidden}
 /* Figma "Weather icon": Small 54 (forecast days, compact rows), Large 90; artwork fills the box, background per condition */
 .wxIcon>svg,.wxLayer>svg{display:block;width:100%;height:100%}
@@ -1963,7 +1963,7 @@ button,input{font:inherit}
 .wxStripDay{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:var(--inset);min-width:0;padding:var(--inset) 0;border-radius:var(--r-tile);cursor:pointer}
 @media (hover:hover){.wxStripDay:hover{background:var(--color-state-hover)}}
 .wxStripGap{align-self:stretch;height:90px}
-.wxStripDay .wxTemps{display:grid;justify-items:center;gap:8px}
+.wxStripDay .wxTemps{display:grid;justify-items:center;gap:var(--ha-space-2)}
 .wxStripSky{position:absolute;left:0;top:calc(var(--inset) * 2 + var(--lh-tile-detail));width:100%;height:90px;border-radius:var(--r-inner);pointer-events:none;image-rendering:pixelated}
 .wxStripDay .wxDayName,.wxStripDay .wxHigh,.wxGraphDays{font-family:var(--font-tile);font-size:var(--t-tile-detail);font-weight:var(--w-regular);line-height:var(--lh-tile-detail);letter-spacing:0}
 .wxStripDay .wxLow{font-family:var(--font-tile);font-size:var(--t-tile-title);font-weight:var(--w-semibold);line-height:var(--lh-tile-title);color:var(--muted)}
@@ -1974,7 +1974,7 @@ button,input{font:inherit}
 .wxDialogHead{display:flex;align-items:center;justify-content:space-between;gap:var(--inset);padding-left:var(--inset)}
 .wxDialogHead .activityTitle{margin:0}
 .wxDialogClose{background:transparent}
-.wxGraph{display:grid;gap:8px;touch-action:pan-y;cursor:ew-resize;border-radius:var(--r-tile);user-select:none;-webkit-user-select:none}
+.wxGraph{display:grid;gap:var(--ha-space-2);touch-action:pan-y;cursor:ew-resize;border-radius:var(--r-tile);user-select:none;-webkit-user-select:none}
 .wxGraph:focus{outline:none}
 .wxGraph:focus-visible{outline:2px solid var(--color-border-focus);outline-offset:4px}
 .wxGraphDays{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center;color:var(--muted)}
@@ -2017,6 +2017,6 @@ button,input{font:inherit}
 .activityRowIcon,.timeIcon,.nextIcon,.upcomingIcon{color:var(--text)}
 
 /* the big weather icon sits exactly one inset from the card corner, so its corners are concentric (card − inset = tile) */
-.wxTempBlock{padding-top:6px}
+.wxTempBlock{padding-top:var(--ha-space-2)}
 /* Figma Setup row slider: bright fill and knob on the native range inputs */
 .motionRangeWrap input[type=range]{accent-color:var(--bright);background:transparent}

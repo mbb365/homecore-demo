@@ -5,6 +5,7 @@
 // History graph and Sensor. A card opens in its editor (its settings on the left, a preview on the right), Cancel or
 // Save. Saved in this browser.
 import { mountWeatherBento } from '../weather-bento.js';
+import { haSpace } from '../space.js';
 
 const KEY = 'homecore-demo-dashboard';
 const START = () => ({ sections: [{ title: 'New section', cards: [] }], note: true });
@@ -46,7 +47,7 @@ const sizeOf = (c) => {
   const fit = c.type === 'area' && rows !== 'auto' && rows < 3 && slotCount(c) > 2 ? 3 : rows;
   return { columns: g.columns === 'full' ? 12 : g.columns ?? d.columns, rows: fit, full: g.columns === 'full' };
 };
-const ROW = 60, GAP = 16;
+const ROW = 60, GAP = haSpace(4);
 const slotStyle = (c) => { const z = sizeOf(c); return (z.full ? 'grid-column:1/-1;' : '') + '--cols:' + z.columns + (z.rows === 'auto' ? '' : ';--rows:' + z.rows + ';height:' + (z.rows * ROW + (z.rows - 1) * GAP) + 'px'); };
 // the screens Home Assistant's Screen condition offers, by its breakpoints
 const SCREENS = [['mobile', 'Mobile', '(max-width: 767px)'], ['tablet', 'Tablet', '(min-width: 768px) and (max-width: 1023px)'], ['desktop', 'Desktop', '(min-width: 1024px) and (max-width: 1279px)'], ['wide', 'Wide', '(min-width: 1280px)']];
