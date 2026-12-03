@@ -27,7 +27,7 @@
    whose icon and name are its buttons (Favourites, Activity, an open area's tiles) */
 #homeView .card .activityRow.tap{cursor:pointer}
 #homeView .card .activityRow:is(.tap,:has(.tfName)){transition:background .15s ease,box-shadow .15s ease}
-#homeView .card .activityRow:is(.tap,:has(.tfName)):hover{background:var(--tile);box-shadow:inset 0 0 0 .2px var(--line),inset 0 -.4px 0 var(--line)}
+#homeView .card .activityRow:is(.tap,:has(.tfName)):hover{background:var(--tile)}
 
 /* weather: the card is 20 in from its edge (10 on phones); under Now, the days are tiles side by side like every card of readings
    (Matt, 23 Oct; Figma Components → "Weather in halves · proposal") */
@@ -414,7 +414,7 @@ button.tfAreaIcon{cursor:pointer}
    its columns (--peg-w, the board's own sums) and rows of 60, 16 apart, each element the whole rows it needs, as on
    the dashboard: the weather card and Next hours 2 × 5, Compared to average 2 × 4, every weather tile 1 × 4 (Air
    quality, Pollen and Rain radar too); each in the first cells it fits, from the top left */
-#app.tfWeatherOpen .tfBento.tfPegs .wbBento{display:grid;grid-template-columns:repeat(var(--peg-n),var(--peg-w));grid-auto-rows:60px;grid-auto-flow:row dense;align-items:stretch;gap:var(--ha-space-4);max-width:none}
+#app.tfWeatherOpen .tfBento.tfPegs .wbBento{display:grid;grid-template-columns:repeat(var(--peg-n),var(--peg-w));grid-auto-rows:56px;grid-auto-flow:row dense;align-items:stretch;gap:var(--ha-space-4);max-width:none}
 #app.tfWeatherOpen .tfBento.tfPegs .wbItem{width:auto;min-height:0;align-self:stretch;display:flex;flex-direction:column}
 #app.tfWeatherOpen .tfBento.tfPegs .wbItem>*{flex:1;min-height:0}
 #app.tfWeatherOpen .tfBento.tfPegs .wbItem[data-size="wide"]{grid-column:span 2;grid-row:span 5}
@@ -656,8 +656,8 @@ button.tfAreaIcon{cursor:pointer}
 .tfBoardMenu .tfWidth .tfHeightTabs button{white-space:nowrap}
 /* what each height shows (Matt, 2 Nov): a smaller one shows fewer of the same things, never part of one. At XS
    (one row, 60) every element is one tile: 10 in, its icon, name and line, no title and no controls */
-#app.tfBoard .tfBoardItem:is(.tfDash-favs,.tfDash-act)>.activityRows{grid-auto-rows:var(--fill-row,60px);margin-top:0}
-#app.tfBoard .tfBoardItem:is(.tfDash-favs,.tfDash-act)>.activityRows>.activityRow{min-height:0;height:var(--fill-row,60px);box-sizing:border-box}
+#app.tfBoard .tfBoardItem:is(.tfDash-favs,.tfDash-act)>.activityRows{grid-auto-rows:var(--fill-row,var(--tile-min));margin-top:0}
+#app.tfBoard .tfBoardItem:is(.tfDash-favs,.tfDash-act)>.activityRows>.activityRow{min-height:0;height:var(--fill-row,var(--tile-min));box-sizing:border-box}
 #app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]{padding:0;gap:0}
 #app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.activityHeader,#app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.tfDashGraph{display:none}
 #app.tfBoard .tfBoardItem.tfDashCard[data-rows="1"]>.activityRows{margin:0;flex:1}
@@ -696,11 +696,11 @@ button.tfAreaIcon{cursor:pointer}
    clear until it's hovered; the tiles touch, 8 in from the card's sides and foot so their icons line up with the
    room's at 18, their corner the card's 28 less those 8 (they nest) */
 .tfRoomHeads{display:none;gap:0;margin:auto calc(-1 * var(--ha-space-2)) calc(-1 * var(--ha-space-2))}
-.tfRoomDev{position:relative;isolation:isolate;display:flex;align-items:center;gap:var(--ha-space-3);min-width:0;height:60px;padding:var(--ha-space-2);box-sizing:border-box;border-radius:20px;cursor:pointer} /* the whole tile opens its control (Matt, 20 Nov) */
+.tfRoomDev{position:relative;isolation:isolate;display:flex;align-items:center;gap:var(--ha-space-3);min-width:0;height:var(--tile-min);padding:var(--ha-space-2);box-sizing:border-box;border-radius:var(--r-tile);cursor:pointer} /* the whole tile opens its control (Matt, 20 Nov) */
 .tfRoomDev::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;transition:background .15s ease,box-shadow .15s ease}
 /* a wide Small card: its head, 10, then its one row of tiles */
 :is(#app.tfBoard,#app .hcAceCard) .tfRoomTile:not([data-cols="1"])[data-rows="2"]{gap:var(--ha-space-3)}
-@media (hover:hover){.tfRoomDev:hover::before{background:var(--tile);box-shadow:inset 0 0 0 .2px var(--line),inset 0 -.4px 0 var(--line)}}
+@media (hover:hover){.tfRoomDev:hover::before{background:var(--tile)}}
 .tfRoomDevName{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
 .tfRoomDev .tfIcon{border:0;padding:0;background:var(--hc-icon);color:var(--hc-icon-ink);cursor:pointer} /* full: a tile's icon is its switch (Matt, 20 Nov; 21 Nov: a full fill is a switch, a faint fill opens something) */
 .tfRoomDev span.tfIcon{background:var(--hc-icon-soft);color:var(--text)} /* one that can't be switched opens with its tile: faint */
@@ -972,26 +972,26 @@ button.tfAreaIcon{cursor:pointer}
 }
 #app.tfOverview.tfDash #homeView .tfSum:not([data-summary="alerts"]) .tfIcon{background:none}
 #app.tfOverview.tfDash #homeView .card.tfDash-bar{width:100%;max-width:none}
-#app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRows{display:flex;justify-content:space-between}
+#app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRows{display:flex;justify-content:space-between;row-gap:var(--ha-space-2)}
 #app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRow{flex:none}
 #app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRows.hcBarRows{display:grid;grid-template-columns:repeat(var(--bar-cols,3),minmax(0,1fr))}
 #app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRows.hcBarRows>.activityRow{min-width:0}
-@media (max-width:620px){#app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){#app.tfOverview.tfDash #homeView .card.tfDash-bar .activityRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ha-space-2)}}
 /* Favourites: no title, two columns of tiles 60 tall and 25 apart */
 #app.tfOverview.tfDash #homeView .tfDash-favs{padding:var(--ha-space-3);border-radius:var(--r-card)}
 #app.tfOverview.tfDash #homeView .tfDash-favs>.activityHeader{display:none}
-#app.tfOverview.tfDash #homeView .tfDash-favs>.activityRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:60px;row-gap:var(--ha-space-6);max-height:100%;margin:0;overflow-y:auto;scrollbar-width:none}
+#app.tfOverview.tfDash #homeView .tfDash-favs>.activityRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:var(--tile-min);gap:var(--ha-space-2);max-height:100%;margin:0;overflow-y:auto;scrollbar-width:none}
 #app.tfOverview.tfDash #homeView .tfDash-favs>.activityRows::-webkit-scrollbar{display:none}
 .hcFadeList.hcMore{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
-#app.tfOverview.tfDash #homeView .tfDash-favs>.activityRows>.activityRow{height:60px;min-height:0;padding:var(--ha-space-2);box-sizing:border-box}
+#app.tfOverview.tfDash #homeView .tfDash-favs>.activityRows>.activityRow{height:var(--tile-min);min-height:0;padding:var(--ha-space-2);box-sizing:border-box}
 /* the summaries as wide as their own tiles (Edit Home page → Width: Fit the summaries) */
 #app.tfOverview.hcSumsFit.tfDash #homeView .card.tfDash-bar{width:max-content;max-width:100%}
 #app.tfOverview.hcSumsFit.tfDash #homeView .card.tfDash-bar .activityRows{justify-content:flex-start}
 #app.tfOverview.hcSumsFit.tfDash #homeView .card.tfDash-bar .activityRows.hcBarRows{grid-template-columns:repeat(var(--bar-cols,3),auto)}
 /* Favourites as a strip under the summaries, the same pattern as theirs (Show as: Strip); the same width setting */
 #app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs{height:auto!important;padding:var(--ha-space-3);container-type:normal}
-#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows{display:flex;justify-content:space-between;grid-auto-rows:auto;row-gap:0;max-height:none}
-#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows>.activityRow{flex:none;width:240px;height:60px}
+#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows{display:flex;justify-content:space-between;grid-auto-rows:auto;max-height:none}
+#app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows>.activityRow{flex:none;width:240px;height:var(--tile-min)}
 #app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows.hcBarRows{display:grid;grid-template-columns:repeat(var(--bar-cols,3),minmax(0,1fr))}
 #app.tfOverview.hcFavStrip.tfDash #homeView .tfDash-favs>.activityRows.hcBarRows>.activityRow{width:auto;min-width:0}
 #app.tfOverview.hcFavStrip.hcSumsFit.tfDash #homeView .tfDash-favs{width:max-content!important;max-width:100%}
@@ -1496,7 +1496,7 @@ button.tfAreaIcon{cursor:pointer}
 .hcMoreFootRow>.tfMoreDots{grid-column:2}
 /* an Activity row's entry (Home Assistant's logbook entry, Matt 26 Nov): the name row opens the controls; History and
    Activity each headed with Show more; the changes a line of dots, newest first */
-.hcLogEntity{display:grid;grid-template-columns:var(--chip-size,40px) minmax(0,1fr) auto 18px;align-items:center;gap:var(--ha-space-3);width:100%;min-height:60px;padding:var(--ha-space-2);border:0;border-radius:var(--r-tile,24px)!important;background:var(--tile);color:var(--text);text-align:left;cursor:pointer}
+.hcLogEntity{display:grid;grid-template-columns:var(--chip-size,40px) minmax(0,1fr) auto 18px;align-items:center;gap:var(--ha-space-3);width:100%;min-height:var(--tile-min);padding:var(--ha-space-2);border:0;border-radius:var(--r-tile,24px)!important;background:var(--tile);color:var(--text);text-align:left;cursor:pointer}
 .hcLogEntity:hover,.hcLogEntity:focus-visible{filter:brightness(.97)}
 .hcLogEntity>svg,.hcLogRow>svg{width:18px;height:18px;color:var(--muted)}
 .hcLogEntityText{display:grid;min-width:0}

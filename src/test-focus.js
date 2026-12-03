@@ -2004,9 +2004,9 @@ export function mountTestFocus(root, { config, getHass }) {
   }
   /* ---------- the peg board (Matt, 27 Oct) ----------
      The dashboard is a solid grid of cells from the top left: columns that fill its width (Matt, 29 Oct: as the window
-     narrows, the cards narrow with it) and rows 60 tall, 16 apart both ways. As many columns as fit at 200; they share
+     narrows, the cards narrow with it) and rows 56 tall (a tile, 8 + 40 + 8), 16 apart both ways. As many columns as fit at 200; they share
      the width, so they narrow together as it narrows and, at 200, one goes and they widen again (never more than 25%
-     past their drawn 252). Rows stay 60 whatever the width. Every card fills whole cells, so
+     past their drawn 252). Rows stay 56 whatever the width. Every card fills whole cells, so
      everything lines up. Every element is as many whole rows as what it holds needs (Matt, 1 Nov: any height, but
      always a whole row bigger or smaller, never part of one); a tile is one column wide, a card two, the areas the
      whole width. A card
@@ -2014,13 +2014,13 @@ export function mountTestFocus(root, { config, getHass }) {
      draws the cells: drag a card by its grip (or anywhere on it), or use its ⋯ to size, move or hide it, and Energy
      today's graph above or below. Where everything is goes with the page's settings in Home Assistant (prefs.dash:
      cells, sizes, what's hidden, options). Phones keep one column */
-  const PEG = 252, PEG_GAP = 16, PEG_MIN = 200, PEG_MAX = Math.round(PEG * 1.25), ROW = 60, ROW_PITCH = ROW + PEG_GAP, EXTRA_ROWS = 3;
+  const PEG = 252, PEG_GAP = 16, PEG_MIN = 200, PEG_MAX = Math.round(PEG * 1.25), ROW = 56, ROW_PITCH = ROW + PEG_GAP, EXTRA_ROWS = 3;
   const BOARD_NAMES = { title: 'The name', sums: 'Summaries', wx: 'Weather', areas: 'Areas', favs: 'Favourites', act: 'Activity', energy: 'Energy today', avg: 'Compared to average', aq: 'Air quality', pollen: 'Pollen', radar: 'Rain radar',
     sched: 'Schedule', hourly: 'Next hours', sun: 'Sun', moon: 'Moon', uv: 'UV index', humidity: 'Humidity', pressure: 'Pressure', wind: 'Wind', visibility: 'Visibility' };
   // the new cards are two columns, as Compared to average (Matt, 1 Nov: one was too narrow), a tile in their ⋯
   const RESIZABLE = ['wx', 'favs', 'act', 'energy', 'avg'];
-  // five heights, picked in an element's ⋯ (Matt, 2 Nov), each a whole number of rows: XS 1 (60, one tile), S 2 (136),
-  // M 3 (212), L 4 (288), XL 5 (364). Each element starts at its kind's own (the weather, the areas, Favourites and
+  // five heights, picked in an element's ⋯ (Matt, 2 Nov), each a whole number of rows: XS 1 (56, one tile), S 2 (128),
+  // M 3 (200), L 4 (272), XL 5 (344). Each element starts at its kind's own (the weather, the areas, Favourites and
   // Activity XL; Energy today, Compared to average and the weather tiles L; every tile S, a Dual Axis Controller too:
   // it's an action tile like the others, whatever its control (Matt, 6 Nov); XL if it was made taller before), and one
   // with nothing to fill a height doesn't offer it: a tile goes up a row for each control it has (a light of bars to L,
@@ -2048,7 +2048,7 @@ export function mountTestFocus(root, { config, getHass }) {
   const FACES = ':is(.wbCard,.tfAreaPanel)';
   const faceOf = (el) => (el?.matches('.tfDashBento,.tfAreas') ? el.querySelector('.wbCard,.tfAreaPanel') : el);
   const rgbaOf = (c, a) => 'rgba(' + c.slice(0, 3).map(Math.round).join(',') + ',' + +a.toFixed(3) + ')';
-  // the page's header, above the grid at its own size (the cards' rules: padding 10, tiles 60, so a bar of summaries is
+  // the page's header, above the grid at its own size (the cards' rules: padding 12, tiles 56, so a bar of summaries is
   // 80 or 140 and never fits the grid's rows; Matt, 27 Oct: "we have rules to follow")
   const HEAD = ['title', 'sums'];
   const pegsFor = (W) => {

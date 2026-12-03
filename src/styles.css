@@ -1441,7 +1441,7 @@ button,input{font:inherit}
      Spacing on Home Assistant's 4px tokens (--ha-space-*, 2 Dec): cards and gaps 12 (--inset), tiles 8 inside (so a tile stays 60 and its content sits 20 in, as before); corners unchanged (card 34 = tile 24 + 10) · icon 16 · segments sit 4 inside a track: fine 12 = inner 16 − 4 */
   --inset:var(--ha-space-3);
   --r-card:34px;--r-tile:24px;--r-inner:16px;--r-fine:12px;
-  --tile-min:60px;--chip-size:40px;--glyph-size:34px;
+  --tile-min:56px;--chip-size:40px;--glyph-size:34px;
   --gutter:var(--ha-space-6);--grid-gap:var(--ha-space-4);
 }
 @media(max-width:620px){:host{
@@ -1727,7 +1727,7 @@ button,input{font:inherit}
   .addFab{display:grid}
   .movementCreatorLaunch{display:none}
   .exerciseScroller{padding-bottom:104px}
-  .moveRow.phoneRow{gap:var(--ha-space-2);min-height:60px;padding:var(--ha-space-3) var(--ha-space-3) var(--ha-space-3) var(--ha-space-3);cursor:pointer}
+  .moveRow.phoneRow{gap:var(--ha-space-2);min-height:var(--tile-min);padding:var(--ha-space-3) var(--ha-space-3) var(--ha-space-3) var(--ha-space-3);cursor:pointer}
 }
 @media (prefers-reduced-motion: reduce){.sheet,.sheetScrim{transition:none}.addGhost.hovering{animation:none}}
 

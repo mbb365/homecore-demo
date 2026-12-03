@@ -32,7 +32,7 @@ const WIDE_WIDGETS = ['wx', 'hourly', 'avg'];
 const widgetOf = (k) => WIDGETS.find((x) => x[0] === k) || WIDGETS[0];
 CARD['hc-weather'] = { type: 'hc-weather', name: 'Weather widget', cols: 6 };
 /* each card's size in its section, as Home Assistant's grid_options: columns of 12 (3 a step, 1 in precise mode) and rows
-   of a tile's height (60, 16 between), or auto (as tall as it needs); full width whatever the section's size */
+   of a tile's height (56, 16 between), or auto (as tall as it needs); full width whatever the section's size */
 // (a weather widget as tall as it needs at its width, so none spills into the next)
 const GRID = { 'hc-weather': { columns: 6, rows: 'auto' }, tile: { columns: 6, rows: 1 }, button: { columns: 3, rows: 2 }, sensor: { columns: 6, rows: 2 }, area: { columns: 12, rows: 2 }, entities: { columns: 12, rows: 'auto' }, glance: { columns: 12, rows: 'auto' }, 'history-graph': { columns: 12, rows: 'auto' } };
 // how many slots an area card fills (set by the page, which knows the areas)
@@ -47,7 +47,7 @@ const sizeOf = (c) => {
   const fit = c.type === 'area' && rows !== 'auto' && rows < 3 && slotCount(c) > 2 ? 3 : rows;
   return { columns: g.columns === 'full' ? 12 : g.columns ?? d.columns, rows: fit, full: g.columns === 'full' };
 };
-const ROW = 60, GAP = haSpace(4);
+const ROW = 56, GAP = haSpace(4);
 const slotStyle = (c) => { const z = sizeOf(c); return (z.full ? 'grid-column:1/-1;' : '') + '--cols:' + z.columns + (z.rows === 'auto' ? '' : ';--rows:' + z.rows + ';height:' + (z.rows * ROW + (z.rows - 1) * GAP) + 'px'); };
 // the screens Home Assistant's Screen condition offers, by its breakpoints
 const SCREENS = [['mobile', 'Mobile', '(max-width: 767px)'], ['tablet', 'Tablet', '(min-width: 768px) and (max-width: 1023px)'], ['desktop', 'Desktop', '(min-width: 1024px) and (max-width: 1279px)'], ['wide', 'Wide', '(min-width: 1280px)']];
@@ -228,7 +228,7 @@ export function renderSections(page, ctx) {
       return '<div class="tfDashBento tfDash-' + k + ' hcSecWx" data-rows="' + (z.rows === 'auto' ? 4 : z.rows) + '" data-wx="' + card + '" data-wx-k="' + k + '"></div>';
     }
     if (t === 'tile') {
-      // HomeCore's tile (60 tall, 10 in, the chip 40, 12 between, its corners the tile's), its features under it
+      // HomeCore's tile (56 tall, 8 in all round, the chip 40, 12 between, its corners the tile's), its features under it
       if (!st(c.entity)) return missing(c);
       const id = c.entity, name = tileName(c), on = isOn(id), feats = (c.features || []).filter((f) => canFeature(id, f.type)), inline = c.features_position === 'inline' && feats.length;
       // its actions: the icon (Toggle unless set) and the rest of it (More info unless set)
@@ -254,7 +254,7 @@ export function renderSections(page, ctx) {
         '</div></div>';
     }
     // the cards in HomeCore's pattern (Matt, 26 Nov: "the spacing is all wrong"): the card 10 in, its title 8 further in, its
-    // rows HomeCore's tiles (60 tall, the chip 40, 12 between), everything inside nesting in the card's corners
+    // rows HomeCore's tiles (56 tall, the chip 40, 12 between), everything inside nesting in the card's corners
     const title = c.title ? '<div class="hcCardTitle hcSecTitle">' + esc(c.title) + '</div>' : '';
     const row = (id, extra = '', meta = stateText(id)) => {
       const tog = TOGGLES.includes(id.split('.')[0]);
