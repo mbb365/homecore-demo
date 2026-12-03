@@ -68,20 +68,20 @@
 .hcHead .primary{display:inline-flex;align-items:center;gap:var(--ha-space-2);white-space:nowrap}
 .hcHead .primary .hcI{width:20px;height:20px}
 /* a button with words in the toolbar: a 46 track like HomeCore's controls */
-#app .hcBtn{display:inline-flex;align-items:center;gap:var(--ha-space-2);height:46px;padding:0 var(--ha-space-4);border:0;border-radius:16px!important;background:var(--tile);color:var(--text);box-shadow:var(--hc-hair-all);font:600 14px/20px var(--font-tile);white-space:nowrap;cursor:pointer}
+#app .hcBtn{display:inline-flex;align-items:center;gap:var(--ha-space-2);height:44px;padding:0 var(--ha-space-4);border:0;border-radius:16px!important;background:var(--tile);color:var(--text);box-shadow:var(--hc-hair-all);font:600 14px/20px var(--font-tile);white-space:nowrap;cursor:pointer}
 .hcBtn .hcI{width:22px;height:22px}
 /* a phone: every page's title 16 in, its ‹ with it (Settings, About and Activity had them on the screen's edge) */
 @media(max-width:620px){.hcHead,.hcPage .hcTitle:not(.hcHead .hcTitle){padding:0 var(--ha-space-4)}}
 
 /* the toolbar: Filters, search, group, sort, columns, table or cards. Every control 46 tall, as HomeCore's tracks */
 .hcToolbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ha-space-2)}
-.hcToolbar .settingsSelect,.hcToolbar .navBtn{height:46px;min-height:46px}
-.hcToolbar .navBtn{width:46px;background:var(--tile);border:0;box-shadow:var(--hc-hair-all)}
+.hcToolbar .settingsSelect,.hcToolbar .navBtn{height:44px;min-height:44px}
+.hcToolbar .navBtn{width:44px;background:var(--tile);border:0;box-shadow:var(--hc-hair-all)}
 .hcToolbar .navBtn .hcI{width:22px;height:22px}
 #app .hcToolbar .settingsSelect{min-width:0;border:0;border-radius:16px!important;background-color:var(--tile);color:var(--text);box-shadow:var(--hc-hair-all);font:600 14px/20px var(--font-tile)}
 .hcSearch{position:relative;flex:0 1 320px;display:flex;align-items:center}
 .hcSearch .hcI{position:absolute;left:14px;width:22px;height:22px;color:var(--muted);pointer-events:none}
-#app .hcSearch .addInput{width:100%;height:46px;padding-left:var(--ha-space-12);border-radius:16px!important;border:0!important;background:var(--tile);box-shadow:var(--hc-hair-all);font:400 16px/1.2 var(--font)}
+#app .hcSearch .addInput{width:100%;height:44px;padding-left:var(--ha-space-12);border-radius:16px!important;border:0!important;background:var(--tile);box-shadow:var(--hc-hair-all);font:400 16px/1.2 var(--font)}
 .hcViewSeg{width:100px}
 .hcViewSeg .hcI{width:22px;height:22px;margin:auto}
 /* narrow: search on its own line, the two lists side by side, then Filters, columns and table or cards */
@@ -99,7 +99,7 @@
 
 /* the table: HomeCore's settings table in a card; a device's icon chip and name in the first column */
 .hcDevTable{table-layout:fixed}
-.hcDevTable td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcDevTable td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:var(--tile-min);padding-top:0;padding-bottom:0} /* rows 56, content centred (Design 01: table rows 56) */
 /* the same columns in every group, so the groups line up */
 .hcDevTable th:nth-child(1){width:34%}.hcDevTable th:nth-child(2){width:16%}.hcDevTable th:nth-child(3){width:20%}.hcDevTable th:nth-child(4){width:18%}
 .hcNameCell{display:flex;align-items:center;gap:var(--ha-space-3)}
@@ -188,7 +188,7 @@
 .hcFieldNote[hidden]{display:none}
 /* wrong: what to fix, in the danger colour */
 .hcFieldNote.hcFieldError{color:var(--danger)}
-#app .hcInput{width:100%;min-height:46px;padding:var(--ha-space-3) var(--ha-space-4);border:0;border-radius:16px!important;background:var(--tile);color:var(--text);box-shadow:var(--hc-hair-all);font:400 16px/1.2 var(--font);resize:vertical}
+#app .hcInput{width:100%;min-height:44px;padding:var(--ha-space-3) var(--ha-space-4);border:0;border-radius:16px!important;background:var(--tile);color:var(--text);box-shadow:var(--hc-hair-all);font:400 16px/1.2 var(--font);resize:vertical}
 #app .hcInput::placeholder{color:var(--muted);opacity:1}
 #app .hcInput:focus{outline:2px solid var(--primary);outline-offset:-1px}
 /* wrong: an inset 1.6 ring in the danger colour in place of the hairline (Figma "Field", State=Error) */
@@ -317,8 +317,9 @@
 #app.hcDemo #settingsView .toggleList>.hcCardTitle{display:flex;align-items:center;min-height:28px;padding:var(--ha-space-3) var(--ha-space-4) var(--ha-space-1);font:500 18px/1.2 var(--font-tile);letter-spacing:-.01em;color:var(--text)}
 #app.hcDemo #settingsView .toggleList>.hcCardTitle+.toggleRow::before{display:none}
 /* the segmented choices as tall as the lists beside them (32): pieces 3 in, 26 tall, corner 13 */
-#app.hcDemo #housePane .themeChoice{height:32px;padding:var(--ha-space-1);gap:var(--ha-space-1);box-sizing:border-box}
-#app.hcDemo #housePane .themeChoice>button{height:26px!important;padding:0 var(--ha-space-3);border-radius:13px!important;font:600 12px/16px var(--font-tile)!important}
+/* settings choices are segments on the rule: 44, corner 16; each 36, corner 12 (Design 01; they were a compact 32) */
+#app.hcDemo #housePane .themeChoice{height:44px;padding:var(--ha-space-1);gap:var(--ha-space-1);box-sizing:border-box}
+#app.hcDemo #housePane .themeChoice>button{height:36px!important;padding:0 var(--ha-space-4);border-radius:12px!important;font:600 14px/20px var(--font-tile)!important}
 /* Lights: cards by default (the cards a phone gets), a table on choice; the table's note only with the table */
 .hcLightView{display:flex;padding:var(--ha-space-1) 0 var(--ha-space-3)}
 #housePane.hcLightCards .houseTab .metaTableWrap,#housePane.hcLightCards .houseTab .tfTableNote{display:none}
@@ -479,11 +480,11 @@
 #app .hcSecTile.vertical>.activityRow{grid-template-columns:1fr;justify-items:center;gap:var(--ha-space-2);padding:var(--ha-space-3) var(--ha-space-2);text-align:center}
 #app .hcSecTile.vertical .tfName{justify-items:center;text-align:center}
 .hcSecFeat{margin:0 var(--inset) var(--inset)}
-#app .hcSecFeat.tfBar{height:42px;border-radius:calc(var(--r-tile) - 10px)}
+#app .hcSecFeat.tfBar{height:44px;border-radius:calc(var(--r-tile) - 10px)}
 .hcSecFeat-light-color-temp{background:linear-gradient(90deg,var(--k-lo,#ffb46b),var(--k-hi,#e6efff))!important}
 .hcSecFeat-light-color{background:linear-gradient(90deg,#ff0000,#ffff00 17%,#00ff00 33%,#00ffff 50%,#0000ff 67%,#ff00ff 83%,#ff0000)!important}
 .hcSecFeat b{position:absolute;top:8px;bottom:8px;width:6px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.18),0 1px 4px rgba(0,0,0,.25)}
-.hcSecFeatToggle{display:grid;grid-template-columns:1fr 1fr;gap:var(--ha-space-1);height:42px;padding:var(--ha-space-1);box-sizing:border-box;border-radius:calc(var(--r-tile) - 10px);background:var(--tile)}
+.hcSecFeatToggle{display:grid;grid-template-columns:1fr 1fr;gap:var(--ha-space-1);height:44px;padding:var(--ha-space-1);box-sizing:border-box;border-radius:calc(var(--r-tile) - 10px);background:var(--tile)}
 .hcSecFeatToggle button{display:grid;place-items:center;border:0;border-radius:calc(var(--r-tile) - 10px - 4px);background:none;color:var(--muted);cursor:pointer}
 .hcSecFeatToggle button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:var(--hc-hair-all)}
 .hcSecFeatToggle button:last-child[aria-pressed="true"]{background:linear-gradient(90deg,#ffc247,#ffaa00);color:#3d2800}
@@ -491,7 +492,7 @@
 /* the cards in HomeCore's pattern (Matt, 26 Nov: "the spacing is all wrong"): the card 10 in (#homeView .card), its title
    8 further in, its rows HomeCore's tiles (60 tall, 10 in, the chip 40, 12 between, corners the card's less its 10) */
 #app .hcSecTitle{margin:0;padding:var(--ha-space-1) var(--ha-space-4) var(--ha-space-4);font:500 18px/1.2 var(--font-tile);letter-spacing:-.01em;color:var(--text)}
-#app .hcSecRow{min-height:var(--tile-min);padding:var(--ha-space-2) var(--ha-space-3);gap:var(--ha-space-3);border-radius:calc(var(--r-card) - 10px);background:transparent;grid-template-columns:var(--chip-size) minmax(0,1fr)}
+#app .hcSecRow{min-height:var(--tile-min);padding:var(--ha-space-2) var(--ha-space-3);gap:var(--ha-space-3);border-radius:calc(var(--r-card) - 12px);background:transparent;grid-template-columns:var(--chip-size) minmax(0,1fr)}
 #app .hcSecRow.hcSecRowEnd{grid-template-columns:var(--chip-size) minmax(0,1fr) auto}
 #app .hcSecRow .tfName{display:grid;min-width:0}
 #app .hcSecRow .tfName>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -501,7 +502,7 @@
 #app .hcSecButton .tfIcon{width:56px;height:56px}
 /* Glance: each a small tile, its chip over its name and state */
 .hcSecGlanceRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}
-#app .hcSecGlanceItem{display:flex;flex-direction:column;align-items:center;gap:var(--ha-space-2);min-width:0;padding:var(--ha-space-2);border:0;border-radius:calc(var(--r-card) - 10px);background:none;color:var(--text);cursor:pointer;text-align:center}
+#app .hcSecGlanceItem{display:flex;flex-direction:column;align-items:center;gap:var(--ha-space-2);min-width:0;padding:var(--ha-space-2);border:0;border-radius:calc(var(--r-card) - 12px);background:none;color:var(--text);cursor:pointer;text-align:center}
 #app .hcSecGlanceItem:hover{background:var(--tile)}
 #app .hcSecGlanceItem>span:not(.tfIcon){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #app .hcSecGlanceItem .tfIcon{margin-bottom:var(--ha-space-1)}
@@ -570,7 +571,7 @@
 .hcSecDialog .hcLeFoot{display:flex;justify-content:flex-end;gap:var(--ha-space-3);padding:var(--ha-space-3) var(--ha-space-5);box-shadow:inset 0 .4px 0 var(--line)}
 .hcSecDialog .hcLeFoot .primary{min-width:112px}
 .hcSecDialog .hcLeFoot .primary:disabled{opacity:.45;cursor:default}
-.hcLeCancel{min-height:41.6px;padding:0 var(--ha-space-4);border:0;border-radius:999px;background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);cursor:pointer}
+.hcLeCancel{min-height:44px;padding:0 var(--ha-space-4);border:0;border-radius:999px;background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);cursor:pointer}
 @media (max-width:620px){
   .hcSecBack{padding:0}
   .hcSecDialog,.hcSecAddDialog,.hcSecEditDialog{width:100%;height:100dvh;max-height:none;border-radius:0}
@@ -629,7 +630,7 @@
 #app .hcSecAdd{border-radius:var(--r-tile)!important}
 #app .hcSecCreate{border-radius:calc(var(--r-card) + 12px)!important}
 #app .hcSecButton{border-radius:var(--r-card)!important}
-#app .hcSecGlanceItem{border-radius:calc(var(--r-card) - 10px)!important}
+#app .hcSecGlanceItem{border-radius:calc(var(--r-card) - 12px)!important}
 #app .hcSecAreaBtn{border-radius:999px!important}
 #app .hcSecFeatToggle button{border-radius:calc(var(--r-tile) - 10px - 4px)!important}
 #app .hcSecDialog :is(.hcSecTreeArea,.hcSecTreeEnt,.hcSecEntityRow){border-radius:var(--r-fine)!important}
@@ -711,8 +712,8 @@
 #app .hcSecAction>.tfActionHead .tfName{display:grid;min-width:0}
 #app .hcSecAction>.tfActionHead .tfName>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #app .hcSecAction .hcSecFeat{margin:0}
-#app .hcSecAction .hcSecFeat.tfBar{height:46px;border-radius:16px}
-#app .hcSecAction .hcSecFeatToggle{height:46px;border-radius:16px}
+#app .hcSecAction .hcSecFeat.tfBar{height:44px;border-radius:16px}
+#app .hcSecAction .hcSecFeatToggle{height:44px;border-radius:16px}
 #app .hcSecAction .hcSecFeatToggle button{border-radius:12px!important}
 #app .hcSecPickPreview>.tfAction{box-shadow:var(--hc-hair)}
 #app .hcSecPick:hover .hcSecPickPreview>.tfAction,#app .hcSecPick:focus-visible .hcSecPickPreview>.tfAction{box-shadow:0 0 0 2px var(--primary,#03a9f4)}
@@ -721,7 +722,7 @@
    a control sits in the action card, 46 tall with 16 corners; Create section the same box */
 #app .hcSec{gap:var(--ha-space-3);padding:var(--ha-space-4);border-radius:28px}
 #app .hcSecHead{min-height:28px;padding-left:var(--ha-space-1)}
-#app .hcSecAdd{min-height:46px;border-radius:16px!important}
+#app .hcSecAdd{min-height:44px;border-radius:16px!important}
 #app .hcSecCreate{min-height:139px;border-radius:28px!important} /* as tall as an empty section */
 /* the official area card in My Cool Dashboard: as tall as its slot; at rest while the dashboard is edited */
 .hcSecSlot>.tfRoomTile{height:100%;box-sizing:border-box}
@@ -734,7 +735,7 @@
 .hcSecGrip svg{width:20px;height:20px;fill:currentColor}
 /* an area card's size: Small, Medium, Large, XL in one row */
 .hcSecSeg{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--ha-space-1);padding:var(--ha-space-1);border-radius:var(--r-fine);background:var(--tile)}
-#app .hcSecSeg button{min-height:38px;border:0;border-radius:calc(var(--r-fine) - 3px)!important;background:none;color:var(--muted);font:500 14px/20px var(--font-tile);cursor:pointer}
+#app .hcSecSeg button{min-height:36px;border:0;border-radius:calc(var(--r-fine) - 3px)!important;background:none;color:var(--muted);font:500 14px/20px var(--font-tile);cursor:pointer}
 #app .hcSecSeg button[aria-checked="true"]{background:var(--card);color:var(--text);box-shadow:var(--hc-hair-all)}
 #app .hcSecSeg button:disabled{opacity:.4;cursor:default}
 /* a double section: two of the dashboard's columns, a grid of 24 so its cards keep their size (a full-width card spans it) */
@@ -751,12 +752,12 @@
 .hcSecConfirmBody{display:grid;gap:var(--ha-space-2);padding:var(--ha-space-6) var(--ha-space-6) var(--ha-space-2)}
 .hcSecConfirmBody .activityTitle{font:500 20px/1.2 var(--font-tile);font-style:normal}
 .hcSecConfirmBody p{margin:0;color:var(--muted);font:400 15px/21px var(--font)}
-#app .hcSecHold{position:relative;overflow:hidden;min-width:150px;min-height:41.6px;padding:0 var(--ha-space-4);border:0;border-radius:999px!important;background:color-mix(in srgb,#d32f2f 16%,var(--card));color:#b71c1c;font:600 14px/20px var(--font-tile);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+#app .hcSecHold{position:relative;overflow:hidden;min-width:150px;min-height:44px;padding:0 var(--ha-space-4);border:0;border-radius:999px!important;background:color-mix(in srgb,#d32f2f 16%,var(--card));color:#b71c1c;font:600 14px/20px var(--font-tile);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
 .hcSecHoldFill{position:absolute;inset:0 auto 0 0;width:0;background:#d32f2f;pointer-events:none}
 .hcSecHoldLabel{position:relative;z-index:1}
 .hcSecHold.holding .hcSecHoldLabel{color:#fff;mix-blend-mode:normal}
 /* Undo beside Done; the ⋮ with Clear dashboard */
-#app .hcSecEditBar .hcSecUndo{display:inline-flex;align-items:center;gap:var(--ha-space-2);margin-left:auto;min-height:41.6px;padding:0 var(--ha-space-4) 0 var(--ha-space-3);border:0;border-radius:999px!important;background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);cursor:pointer}
+#app .hcSecEditBar .hcSecUndo{display:inline-flex;align-items:center;gap:var(--ha-space-2);margin-left:auto;min-height:44px;padding:0 var(--ha-space-4) 0 var(--ha-space-3);border:0;border-radius:999px!important;background:var(--tile);color:var(--text);font:600 14px/20px var(--font-tile);cursor:pointer}
 #app .hcSecEditBar .hcSecUndo:disabled{opacity:.4;cursor:default}
 .hcSecUndo svg{width:20px;height:20px;fill:currentColor}
 .hcSecEditBar .hcSecUndo~.primary{margin-left:0}
@@ -773,7 +774,7 @@
 #app .hcSecConfirm .hcSecConfirmBody .activityTitle{font:500 18px/1.2 var(--font-tile);letter-spacing:-.01em}
 #app .hcSecConfirm .hcSecConfirmBody p{font:400 14px/20px var(--font)}
 #app .hcSecConfirm .hcLeFoot{display:grid;grid-template-columns:1fr 1fr;gap:var(--ha-space-3);padding:0;box-shadow:none}
-#app .hcSecConfirm .hcLeFoot>button{width:100%;min-width:0;min-height:46px;border-radius:16px!important}
+#app .hcSecConfirm .hcLeFoot>button{width:100%;min-width:0;min-height:44px;border-radius:16px!important}
 #app .hcSecConfirm .hcLeFoot.hcSecOne{grid-template-columns:1fr}
 /* the welcome: more room between its title and words, Have fun! a line of its own, and room before Got it */
 #app .hcSecWelcome{gap:var(--ha-space-5)}
@@ -809,6 +810,7 @@
 #housePane .tfLightTable.hcDevTable :is(th,td){width:auto!important;overflow:visible;text-overflow:clip}
 #housePane .tfLightTable.hcDevTable td:first-child{min-width:200px}
 #housePane .tfLightTable .settingsSelect{min-width:170px}
+#housePane .tfLightTable td{height:var(--tile-min);padding-top:0;padding-bottom:0} /* rows 56 with their 44 fields centred (Design 01: table rows 56) */
 #housePane [data-house-pane="lights"] .metaTableWrap{overflow-x:auto}
 /* the Lights tab's toolbar, as the Devices page's; its groups headed with their counts */
 #housePane .hcLightView.hcToolbar{justify-content:flex-start;flex-wrap:wrap;gap:var(--ha-space-2);margin-bottom:var(--ha-space-4)}
@@ -851,7 +853,7 @@
 #app.hcIntro:not(.hcIntroGo) .tfDashTitle .hcHomeWxIcon{opacity:0}
 #app.hcIntroGo .tfDashTitle .hcHomeWxIcon{animation:hcIntroFade var(--intro-card-dur,.5s) var(--intro-card-ease,ease) var(--intro-icons-d,250ms) both}
 /* Go to Labs: the Oops popup without its picture; its link a pill button */
-#app .hcLabsPop .hcOopsActions a.primary{display:inline-flex;align-items:center;min-height:41.6px;padding:0 var(--ha-space-4);border-radius:999px!important;text-decoration:none}
+#app .hcLabsPop .hcOopsActions a.primary{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--ha-space-4);border-radius:999px!important;text-decoration:none}
 #app .hcLabsPop .hcOopsCard{gap:var(--ha-space-4)}
 /* Home's menu beside the rail's Home (Matt, 26 Nov); with it, the top-right pencil goes on the larger screens (a phone,
    with no hover, keeps it). While editing, the pencil is the tray's Done, as before */

@@ -32,7 +32,7 @@ iframe{position:absolute;top:calc(${BAR}px * var(--s));left:0;width:${PHONE.w}px
 .code svg{display:block;width:72px;height:72px}
 .say{display:grid;gap:2px;font:400 14px/1.3 Geist,system-ui,sans-serif;color:#969696}
 .say strong{font:600 14px/20px Geist,system-ui,sans-serif;color:#d9d9d9}
-.chip{display:flex;align-items:center;gap:var(--ha-space-2);height:46px;padding:0 var(--ha-space-4) 0 var(--ha-space-3);border:0;border-radius:16px;background:#222;box-shadow:inset 0 0 0 .4px var(--line),0 10px 30px rgba(0,0,0,.4)}
+.chip{display:flex;align-items:center;gap:var(--ha-space-2);height:44px;padding:0 var(--ha-space-4) 0 var(--ha-space-3);border:0;border-radius:16px;background:#222;box-shadow:inset 0 0 0 .4px var(--line),0 10px 30px rgba(0,0,0,.4)}
 .chip svg{width:22px;height:22px;fill:currentColor}
 `;
 const PHONE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17,19H7V5H17M17,1H7C5.89,1 5,1.89 5,3V21A2,2 0 0,0 7,23H17A2,2 0 0,0 19,21V3C19,1.89 18.1,1 17,1Z"/></svg>';

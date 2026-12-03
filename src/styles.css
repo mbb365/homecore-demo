@@ -75,8 +75,8 @@ button,input{font:inherit}
   text-decoration-line:underline;
   text-decoration-thickness:0.8px;
   text-underline-offset:3.2px}
-.tab,.back{border-radius:799.2px;min-height:41.6px;padding:0 var(--ha-space-4);background:var(--control);border:0.32px solid var(--line);color:var(--text)}
-.primary{border-radius:799.2px;min-height:41.6px;padding:0 var(--ha-space-4);border:0;background:var(--bright);color:var(--on-bright)}
+.tab,.back{border-radius:799.2px;min-height:44px;padding:0 var(--ha-space-4);background:var(--control);border:0.32px solid var(--line);color:var(--text)}
+.primary{border-radius:799.2px;min-height:44px;padding:0 var(--ha-space-4);border:0;background:var(--bright);color:var(--on-bright)}
 
 /* HOME */
 .activityCard{grid-column:span 6}
@@ -745,7 +745,7 @@ button,input{font:inherit}
 .modalHead h2{margin:var(--ha-space-1) 0 0}
 .editNameRow{display:grid;gap:var(--ha-space-2);margin-bottom:var(--ha-space-3)}
 .editNameLabel{color:var(--muted)}
-.editNameInput{min-height:42px;border-radius:var(--r-inner);border:0.32px solid var(--field-line);background:var(--input);color:var(--text);padding:0 var(--ha-space-4)}
+.editNameInput{min-height:44px;border-radius:var(--r-inner);border:0.32px solid var(--field-line);background:var(--input);color:var(--text);padding:0 var(--ha-space-4)}
 .timeTiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--ha-space-3);margin-bottom:var(--ha-space-3)}
 .timeTile{
   background:var(--tile);
@@ -803,8 +803,8 @@ button,input{font:inherit}
 .removeBtn{position:relative;overflow:hidden;border-radius:799.2px;min-height:32px;padding:0 var(--ha-space-3);border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}
 .removeFill{position:absolute;inset:0 auto 0 0;width:0;background:var(--danger-fill);pointer-events:none;transition:width 0s linear}
 .removeLabel{position:relative;z-index:1}
-.addInput{min-height:41.6px;border-radius:799.2px;border:0.32px solid var(--field-line);background:var(--input);color:var(--text);padding:0 var(--ha-space-4)}
-.addBtn{border-radius:799.2px;min-height:42px;padding:0 var(--ha-space-4);border:0;background:var(--bright);color:var(--on-bright)}
+.addInput{min-height:44px;border-radius:799.2px;border:0.32px solid var(--field-line);background:var(--input);color:var(--text);padding:0 var(--ha-space-4)}
+.addBtn{border-radius:799.2px;min-height:44px;padding:0 var(--ha-space-4);border:0;background:var(--bright);color:var(--on-bright)}
 .routineSummary{margin-top:var(--ha-space-4);background:var(--sunken);border-radius:20.8px;padding:var(--ha-space-3) var(--ha-space-4);color:var(--soft)}
 
 /* SETTINGS */
@@ -859,7 +859,7 @@ button,input{font:inherit}
 
 .settingsSelect{
   min-width:96px;
-  min-height:32px;
+  min-height:44px; /* a field: 44 (Design 01) */
   padding:0 var(--ha-space-6) 0 var(--ha-space-3);
   border-radius:var(--r-inner);
   border:0.32px solid var(--field-line);
@@ -1440,7 +1440,7 @@ button,input{font:inherit}
   /* Shapes: HomeCore final spacing (Figma Components → "HomeCore FINAL", 353:9153), the same on every screen size.
      Spacing on Home Assistant's 4px tokens (--ha-space-*, 2 Dec): cards and gaps 12 (--inset), tiles 8 inside (so a tile stays 60 and its content sits 20 in, as before); corners unchanged (card 34 = tile 24 + 10) · icon 16 · segments sit 4 inside a track: fine 12 = inner 16 − 4 */
   --inset:var(--ha-space-3);
-  --r-card:34px;--r-tile:24px;--r-inner:16px;--r-fine:12px;
+  --r-card:36px;--r-tile:24px;--r-inner:16px;--r-fine:12px;
   --tile-min:56px;--chip-size:40px;--glyph-size:34px;
   --gutter:var(--ha-space-6);--grid-gap:var(--ha-space-4);
 }
@@ -1787,7 +1787,7 @@ button,input{font:inherit}
 
 /* segmented control (Figma "Segmented control"): Edit | Hide | Delete on rows, tabs in Settings */
 .seg{display:flex;align-items:center;gap:var(--ha-space-1);padding:var(--ha-space-1);border-radius:var(--r-inner);background:var(--seg-bg);flex:0 0 auto}
-.segBtn{min-height:38px;padding:0 var(--ha-space-5);border:0;border-radius:var(--r-fine);background:transparent;color:var(--text);cursor:pointer}
+.segBtn{min-height:36px;padding:0 var(--ha-space-5);border:0;border-radius:var(--r-fine);background:transparent;color:var(--text);cursor:pointer}
 .segBtn:hover{background:var(--hover)}
 .moveActions.seg{gap:var(--ha-space-1)}
 .moveActions .segBtn{min-width:100px}
@@ -1802,7 +1802,7 @@ button,input{font:inherit}
 
 .tabs.rubberTabs{padding:var(--ha-space-1);gap:var(--ha-space-1);border:0;border-radius:var(--r-inner);background:var(--seg-bg)}
 .rubberIndicator{top:4px;left:4px;height:calc(100% - 8px);border-radius:var(--r-fine);background:var(--seg-on)}
-.tabs.rubberTabs .tab{min-height:38px;padding:0 var(--ha-space-5)}
+.tabs.rubberTabs .tab{min-height:36px;padding:0 var(--ha-space-5)}
 .tabs.rubberTabs .tab.active{color:var(--text)}
 #app.light .rubberIndicator{box-shadow:0 1px 3px var(--lift)}
 
