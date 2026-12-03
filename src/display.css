@@ -668,14 +668,16 @@ button.tfAreaIcon{cursor:pointer}
 .tfRoomTile{cursor:pointer}
 .tfRoomInline,.tfRoomSub{display:none}
 .tfRoomReading{display:flex;flex-direction:column;align-items:flex-start;align-self:flex-start;gap:var(--ha-space-1);min-width:0;max-width:100%;padding:0;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
-.tfRoomBig{overflow:hidden;color:var(--text);font:500 36.8px/36.8px var(--font-tile);letter-spacing:-.74px;white-space:nowrap;text-overflow:ellipsis}
+/* an area's big reading in a light weight, 300 (Matt, 3 Dec: "make the large pullout text lighter", then "go to 300") */
+.tfRoomBig{overflow:hidden;color:var(--text);font:300 36.8px/36.8px var(--font-tile);letter-spacing:-.74px;white-space:nowrap;text-overflow:ellipsis}
 /* the big reading just under the name, 20% smaller (Matt, 17 Nov: "line up the large data point"); the devices stay at
    the foot */
 .tfRoomTile>.tfActionHead{margin-bottom:0}
 /* the room's name as big as a card's title (Matt, 18 Nov: "the same size as the other headers for cards") */
 #app .tfRoomTile>.tfActionHead .tfName>.activityRowName{font:500 18px/1.2 var(--font-tile);letter-spacing:-.01em}
 .tfRoomTile:not([data-rows="1"]) :is(.tfRoomDevices,.tfRoomHeads){margin-top:auto}
-.tfRoomSub{overflow:hidden;color:var(--muted);font:400 16px/19px var(--font);white-space:nowrap;text-overflow:ellipsis}
+/* the label under an area's big reading (Humidity, Door, 46%) is the tile status, as the line under a tile's name is (Matt, 3 Dec) */
+.tfRoomSub{overflow:hidden;color:var(--text);font:400 16px/1.15 var(--font);letter-spacing:-.02em;white-space:nowrap;text-overflow:ellipsis}
 .tfRoomDevices{display:flex;gap:var(--ha-space-3)}
 .tfRoomDevices .tfIcon{border:0;padding:0;background:var(--hc-icon-soft);color:var(--text);cursor:pointer} /* faint: an icon on its own opens (Matt, 20 and 21 Nov) */
 .tfRoomDevices .tfIcon.on[data-light]{background:var(--light-soft);color:var(--light-ink)}
@@ -712,9 +714,9 @@ button.tfAreaIcon{cursor:pointer}
    head as well */
 :is(#app.tfBoard,#app .hcAceCard) .tfRoomTile[data-cols="1"][data-rows="2"]{gap:var(--ha-space-2)}
 :is(#app.tfBoard,#app .hcAceCard) .tfRoomTile[data-cols="1"][data-rows="2"] .tfActionHead .activityRowMeta{display:none}
-:is(#app.tfBoard,#app .hcAceCard) .tfRoomTile[data-cols="1"][data-rows="2"] .tfRoomReading{gap:2px}
+:is(#app.tfBoard,#app .hcAceCard) .tfRoomTile[data-cols="1"][data-rows="2"] .tfRoomReading{gap:0;margin:auto 0 .8px} /* at the card's foot (.8 up, as a tile's name and status are centred on its 40 chip), so its label sits on the line of the tile statuses beside it and, with no gap, the big reading on the line of the tile names (Matt, 3 Dec: "these need to align", "the bottom of the large callout, hitting the bottom of the title") */
 :is(#app.tfBoard,#app .hcAceCard) .tfRoomTile[data-cols="1"][data-rows="2"] .tfRoomBig{font-size:32px;line-height:32px;letter-spacing:-.64px}
-:is(#app.tfBoard,#app .hcAceCard) .tfRoomTile[data-cols="1"][data-rows="2"] .tfRoomSub{display:block;font-size:14px;line-height:18px}
+:is(#app.tfBoard,#app .hcAceCard) .tfRoomTile[data-cols="1"][data-rows="2"] .tfRoomSub{display:block}
 .tfRoomDevName{display:flex;flex-direction:column;min-width:0}
 .tfRoomDevName>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 :is(#app.tfBoard,#app .hcAceCard) .tfRoomTile[data-rows="1"]:not([data-cols="1"]){flex-direction:row;align-items:center;gap:var(--ha-space-3)}
@@ -1094,12 +1096,12 @@ button.tfAreaIcon{cursor:pointer}
 .hcInfoMore{align-self:flex-start;font:600 14px/20px var(--font-tile);color:var(--primary);text-decoration:underline}
 /* Home's welcome message: a line above the home's name (Matt, 12 Nov) */
 .tfDashTitle .tfGreeting{display:block;margin-bottom:var(--ha-space-2);font:500 20px/1.2 var(--font-tile);letter-spacing:0;color:var(--muted)}
-/* titles in light mode (Matt, 12 Nov): card titles and tile and row names, everywhere, in #55504A; not the big titles
-   (a page's name, a popup's) or the areas' names, which keep the text colour */
-#app.light{--title:#55504a}
+/* titles in light mode: card titles and tile and row names were #55504A (Matt, 12 Nov); since 3 Dec light mode has two
+   text tones only, the text colour and muted, so they take the text colour (Matt: "too many different colors… uniformly the same") */
+#app.light{--title:var(--text)}
 #app.light :is(.activityTitle,.hcCardTitle,.wbTitle,.activityRowName,.hcRowName,.wbName){color:var(--title)}
 #app.light .tfRoomTile .tfActionHead .activityRowName{color:var(--text)}
-/* an area card's big reading in #55504A too, as Matt has it in Figma (17 Nov) */
+/* an area card's big reading in the title colour too (Matt, 17 Nov) */
 #app.light .tfRoomBig{color:var(--title)}
 /* a tray's Add… button: a plus before its words, in Home Assistant's blue (#03a9f4, its primary colour), no underline, with
    room around it; as tall as a segmented control (32) and as wide as its words (Matt, 12 Nov) */
@@ -1578,11 +1580,11 @@ button.tfAreaIcon{cursor:pointer}
 #app .hcMorePower:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 #app .hcAreaNote a{color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:2px}
 /* Home's time and date on the name's line and the weather above them, from HomeCore Labs (Matt, 26 Nov): the greeting's
-   size in a thin weight, ending with the summaries; the weather with no background, its icon opening its more info */
+   size and weight (500, no longer thin: Matt, 3 Dec), ending with the summaries; the weather with no background, its icon opening its more info */
 #app.tfOverview .tfDashTitle{position:relative}
 #app.tfOverview .tfDashTitle .hcTitleLine{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ha-space-4)}
-#app.tfOverview .tfDashTitle .hcHomeClock{margin-inline-end:var(--sums-end,0px);font:300 20px/1.2 var(--font-tile);letter-spacing:0;white-space:pre;font-variant-numeric:tabular-nums;color:var(--text)}
-#app.tfOverview .tfDashTitle .hcHomeWx{position:absolute;right:var(--wx-end,var(--sums-end,0px));bottom:var(--wx-above,40px);display:flex;align-items:center;gap:var(--ha-space-3);font:300 20px/24px var(--font-tile);letter-spacing:0;color:var(--text);white-space:nowrap}
+#app.tfOverview .tfDashTitle .hcHomeClock{margin-inline-end:var(--sums-end,0px);font:500 20px/1.2 var(--font-tile);letter-spacing:0;white-space:pre;font-variant-numeric:tabular-nums;color:var(--text)}
+#app.tfOverview .tfDashTitle .hcHomeWx{position:absolute;right:var(--wx-end,var(--sums-end,0px));bottom:var(--wx-above,40px);display:flex;align-items:center;gap:var(--ha-space-3);font:500 20px/24px var(--font-tile);letter-spacing:0;color:var(--text);white-space:nowrap}
 #app.tfOverview .tfDashTitle .hcHomeWxIcon{flex:none;display:block;width:40px;height:40px;border:0;padding:0;border-radius:12px!important;background:none;cursor:pointer}
 #app.tfOverview .tfDashTitle .hcHomeWxIcon .wbWx{width:40px;height:40px;border-radius:12px}
 #app.tfOverview .tfDashTitle .hcHomeWxIcon:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
@@ -1675,10 +1677,16 @@ button.tfAreaIcon{cursor:pointer}
 /* the reset's Are you sure: Cancel is just its word, no button behind it (Matt, 1 Dec) */
 #app .hcResetBack .hcLeCancel{background:none;padding:0 var(--ha-space-2);color:var(--text)}
 #app .hcResetBack .hcLeCancel:hover{text-decoration:underline;text-underline-offset:3px}
-/* light mode's black on buttons and selections a lighter warm grey (Matt, 1 Dec: "the black is a bit intense on the buttons…
-   and the selectors"); white on it still reads well (5.7:1) */
-#app.light{--bright:#6b665f;--segment-fill:#6b665f}
-#app.light :is(.tfMoreDots.hcMorePageIcons button[aria-selected="true"],.hcMorePower.on:not(.tfMore *)){background:#6b665f;color:#fbf9f6}
+/* buttons and selections (primary buttons, chosen segments, tabs and chips, Today, the view buttons, ticked boxes, the power
+   when on) in Home Assistant's blue with white, in both modes, as the switches are (Matt, 3 Dec: "that weird gray brown…
+   needs to be just all the same Home Assistant blue"). Tooltips, toasts and badges aren't selections: they keep the ink */
+#app{--bright:#03a9f4;--segment-fill:#03a9f4;--on-bright:#ffffff}
+#app :is(.tfMoreDots.hcMorePageIcons button[aria-selected="true"],.hcMorePower.on:not(.tfMore *)){background:#03a9f4;color:#ffffff}
+#app :is(.toast,.tfTooltip,.densityBadge){background:var(--color-fill-bright);color:var(--color-text-on-bright)}
 /* the toast fades in, rising a little from below, never sliding in from the side (Matt, 1 Dec: its centring was animated) */
 #app .toast.tfToast{transition:opacity .2s ease}
 #app .toast.tfToast,#app .toast.tfToast.show{transform:translate(-50%,0)}
+
+/* the overview's type, option D (Matt, 3 Dec): area names and card titles at the greeting's size and weight, 20 / 500, so
+   Home has the home's name, the greeting (with the clock, the weather and these), tile names, tile statuses and the big reading */
+#app #homeView :is(.activityTitle,.tfRoomTile>.tfActionHead .tfName>.activityRowName){font:500 20px/1.2 var(--font-tile);letter-spacing:0}

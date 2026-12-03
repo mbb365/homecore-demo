@@ -794,8 +794,14 @@
 #app #housePane .hcLightCard .tfIcon{background:var(--hc-icon);color:var(--hc-icon-ink)}
 #app #housePane .hcLightCard.on[data-light] .tfIcon{background:var(--light-soft);color:var(--light-ink)}
 #app #housePane .hcLightCard .tfName{display:grid;min-width:0}
-#app #housePane .hcLightRows{display:flex;flex-direction:column;gap:var(--ha-space-2);padding:0;background:none;box-shadow:none}
-#app #housePane .hcLightRows>.toggleRow{min-height:46px;padding:var(--ha-space-1) var(--ha-space-2) var(--ha-space-1) var(--ha-space-3);border-radius:16px;background:var(--tile)}
+/* a light card's settings are its controls, on Design 01's tile-with-controls rule: 44 tall, corner 16 (28 − 12 nests in
+   the card's 28 and 16 in), 12 apart, 12 at the sides, no line between them; Favourite's switch at the end of its row, as
+   Home Assistant has switches (Matt, 3 Dec: the toggle "sits" oddly) */
+#app #housePane .hcLightRows{display:flex;flex-direction:column;gap:var(--ha-space-3);padding:0;border-radius:0;overflow:visible;background:none;box-shadow:none} /* (a settings list clips to its 34 corner, which cut the rows' ends into a teardrop) */
+#app #housePane .hcLightRows>.toggleRow{min-height:44px;padding:var(--ha-space-2) var(--ha-space-3);border-radius:16px;background:var(--tile)}
+#app #housePane .hcLightRows>.toggleRow::before{display:none}
+#app #housePane .hcLightRows>.toggleRow:has(>.switch){flex-direction:row;justify-content:space-between;padding-top:0;padding-bottom:0}
+#app #housePane .hcLightRows>.toggleRow:has(>.themeChoice,>.settingsSelect){gap:var(--ha-space-2);padding:var(--ha-space-3)}
 #app #housePane .tfLightCards>.hcLightCard{grid-column:auto} /* (an action card spans two of a board's columns; here each is one card of the grid) */
 /* the light table keeps the Devices table's look but not its fixed columns: its columns as wide as what's in them, so the
    Tile and Pad lists show whole (Matt, 26 Nov: "it chops off… the drop down things"); sideways if the pane is narrower */

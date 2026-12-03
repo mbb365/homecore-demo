@@ -843,11 +843,11 @@ button,input{font:inherit}
 .settingsPane{display:none}.settingsPane.active{display:block}
 .integrationList,.toggleList{display:grid;gap:var(--ha-space-2)}
 .integration,.toggleRow{display:flex;justify-content:space-between;align-items:center;gap:var(--ha-space-4);background:var(--raised);border-radius:22.4px;padding:var(--ha-space-4) var(--ha-space-4)}.status{color:var(--muted);margin-top:var(--ha-space-1)}.note{color:var(--muted);line-height:1.5;max-width:688px}
-/* Figma Switch: rounded-square track, a knob that is flat on the side facing the middle */
-.switch{position:relative;width:50px;height:28px;padding:0;border-radius:var(--r-inner);background:var(--line);border:0.4px solid var(--line);opacity:1;flex:0 0 auto;cursor:pointer;transition:background .18s ease,opacity .18s ease}
-.switch:after{content:"";position:absolute;width:24px;height:24px;top:50%;left:1.6px;border-radius:12px 4px 4px 12px;background:var(--text);transform:translateY(-50%);transition:left .18s ease,border-radius .18s ease,background .18s ease}
-/* Figma Switch: off = line track + text knob; on = accent track + on-accent knob */
-.switch.on{background:var(--color-accent-primary);opacity:1}.switch.on:after{left:calc(100% - 25.6px);border-radius:4px 12px 12px 4px;background:var(--color-text-on-accent)}
+/* Figma Switch, at Design 01's size (40 × 24, knob 20): rounded-square track, a knob that is flat on the side facing the middle */
+.switch{position:relative;width:40px;height:24px;padding:0;border-radius:var(--r-inner);background:var(--line);border:0.4px solid var(--line);opacity:1;flex:0 0 auto;cursor:pointer;transition:background .18s ease,opacity .18s ease}
+.switch:after{content:"";position:absolute;width:20px;height:20px;top:50%;left:1.6px;border-radius:10px 4px 4px 10px;background:var(--text);transform:translateY(-50%);transition:left .18s ease,border-radius .18s ease,background .18s ease}
+/* Figma Switch: off = line track + text knob; on = Home Assistant's blue (#03a9f4) + a white knob, in both modes (Matt, 3 Dec) */
+.switch.on{background:#03a9f4;opacity:1}.switch.on:after{left:calc(100% - 21.6px);border-radius:4px 10px 10px 4px;background:#ffffff}
 
 .themeChoice{display:flex;gap:var(--ha-space-2);flex-wrap:wrap;align-items:center;margin:0}
 .themeBtn{min-height:32px;padding:0 var(--ha-space-3);border:0.32px solid var(--field-line);background:var(--control-2);color:var(--text);cursor:pointer}

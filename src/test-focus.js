@@ -3334,9 +3334,9 @@ export function mountTestFocus(root, { config, getHass }) {
       if (c.bg || c.opacity != null) {
         const base = c.bg ? [...hexRgb(c.bg), 1] : parseColour(cs.getPropertyValue('--card').trim() || '#000'), a = c.opacity != null ? c.opacity / 100 : base[3];
         const ink = cardInk(base.slice(0, 3), a, ground.slice(0, 3)), fill = rgbaOf(base, a);
-        // names and titles: light mode's title grey (#55504A) on a light card, the text colour on a dark one
+        // names and titles: light mode's text colour (#26221E) on a light card, the text colour on a dark one
         // and the icons' chips as the light or dark theme has them, whichever suits (#app sets them from its own text)
-        const dark = ink.text === '#d9d9d9', title = dark ? ink.text : '#55504a', chips = dark ? ';--hc-icon:#3a3a3a;--hc-icon-ink:#d9d9d9' : ';--hc-icon:#e6e6e6;--hc-icon-ink:#55504a';
+        const dark = ink.text === '#d9d9d9', title = dark ? ink.text : '#26221e', chips = dark ? ';--hc-icon:#3a3a3a;--hc-icon-ink:#d9d9d9' : ';--hc-icon:#e6e6e6;--hc-icon-ink:#55504a';
         out += faces(on) + '{--card:' + fill + ';--group-bg:' + fill + ';--text:' + ink.text + ';--muted:' + ink.muted + ';--tile:' + ink.tile + ';--title:' + title + chips + ';color:var(--text)' +
           (a > 0 && a < 1 ? ';-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)' : '') + '}' +
           // what sits in it (the open area's tile, a weather card's insides) reads on it too
