@@ -665,7 +665,8 @@ button.tfAreaIcon{cursor:pointer}
 /* Tile · Room (Matt, 6 Nov; Figma 954:6176): one room on its own. XS its reading in the head; S the reading 46 at the
    bottom; M its devices under it (up to four, 12 apart); L and XL the reading 52 / 64 with its second under it (the head
    then the name only). The whole tile opens the room's page; each device button that device's control */
-.tfRoomTile{cursor:pointer}
+/* an area card's pointer only on its icon, the one thing that opens its page (Matt, 4 Dec) */
+.tfRoomTile,#app .tfRoomTile .tfName{cursor:default}
 .tfRoomInline,.tfRoomSub{display:none}
 .tfRoomReading{display:flex;flex-direction:column;align-items:flex-start;align-self:flex-start;gap:var(--ha-space-1);min-width:0;max-width:100%;padding:0;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
 /* an area's big reading in a light weight, 300 (Matt, 3 Dec: "make the large pullout text lighter", then "go to 300") */

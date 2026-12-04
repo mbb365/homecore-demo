@@ -1451,10 +1451,12 @@ export function mountTestFocus(root, { config, getHass }) {
     // the room, which "just shouldn't happen"
     const glyph = '<span class="tfAreaGlyph"' + iconSlot('area:' + r.id, r.icon || 'mdi:texture-box', r.name) + '></span>';
     const roomIcon = '<button class="tfIcon tfIconOpen tfRoomIcon" type="button" data-go="' + esc(r.id) + '" aria-label="Open ' + esc(r.name) + '">' + glyph + '</button>';
-    return '<div class="tfAction tfRoomTile"' + (key ? ' data-k="' + esc(key) + '"' : '') + attrs + ' data-go="' + esc(r.id) + '">' +
+    // only the icon opens the page: the card lights up as it's hovered, but a tap on it, or on its name, goes nowhere
+    // (Matt, 4 Dec: "only the finger thing for going to the page when it's on the area button")
+    return '<div class="tfAction tfRoomTile"' + (key ? ' data-k="' + esc(key) + '"' : '') + attrs + '>' +
       '<div class="tfActionHead">' + roomIcon +
-      '<button class="tfName" type="button" data-go="' + esc(r.id) + '" aria-label="Open ' + esc(r.name) + '"><span class="activityRowName">' + esc(r.name) + '</span>' +
-      (big || sub ? '<span class="activityRowMeta">' + (big ? '<span class="tfRoomInline">' + esc(big) + (sub ? ' · ' : '') + '</span>' : '') + esc(sub) + '</span>' : '') + '</button></div>' +
+      '<span class="tfName"><span class="activityRowName">' + esc(r.name) + '</span>' +
+      (big || sub ? '<span class="activityRowMeta">' + (big ? '<span class="tfRoomInline">' + esc(big) + (sub ? ' · ' : '') + '</span>' : '') + esc(sub) + '</span>' : '') + '</span></div>' +
       // the reading opens its more-info (the thermometer's, say)
       (big ? '<button class="tfRoomReading" type="button" data-more="' + esc(main) + '"' + (edit ? ' data-slot="main"' : '') + ' aria-label="' + esc((mainKey.group ? mainKey.label : nameOf(main)) + ', ' + (mainKey.group ? mainKey.value : valueOf(main)) + '. More info') + '"><span class="tfRoomBig">' + esc(big) + '</span>' + (sub ? '<span class="tfRoomSub">' + esc(sub) + '</span>' : '') + '</button>'
         : edit ? '<button class="tfRoomReading hcSlotEmpty hcSlotMain" type="button" data-slot="main" aria-label="Empty main space"></button>' : '') +
