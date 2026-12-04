@@ -1367,10 +1367,13 @@ button.tfAreaIcon{cursor:pointer}
 .hcAceCard .tfRoomHeads>.hcSlotEmpty{margin:0}
 .hcSlotMain{display:block;width:100%;min-height:72px;margin:var(--ha-space-2) 0;border-radius:20px}
 .hcAceCard .tfRoomHeads{gap:0}
-.hcAceCard :is(.hcPicked,.hcOver),.hcAcePicking .hcAceCard [data-slot]:hover{outline:2px solid var(--primary);outline-offset:-2px;border-radius:20px}
+.hcAceCard :is(.hcPicked,.hcOver),.hcAcePicking .hcAceCard [data-slot]:hover{outline:2px solid var(--primary);outline-offset:4px}
 /* a space's picker open (or reached by keyboard) outlines its space on the card, so it's clear which one it fills (Matt, 4 Dec:
    "when I click on the selection section it should highlight the section on the card that it relates to") */
-.hcAce:has([data-ace-open="main"]:is([aria-expanded="true"],:focus-visible)) .hcAceCard [data-slot="main"],.hcAce:has([data-ace-open="0"]:is([aria-expanded="true"],:focus-visible)) .hcAceCard [data-slot="0"],.hcAce:has([data-ace-open="1"]:is([aria-expanded="true"],:focus-visible)) .hcAceCard [data-slot="1"],.hcAce:has([data-ace-open="2"]:is([aria-expanded="true"],:focus-visible)) .hcAceCard [data-slot="2"],.hcAce:has([data-ace-open="3"]:is([aria-expanded="true"],:focus-visible)) .hcAceCard [data-slot="3"]{outline:2px solid var(--primary);outline-offset:-2px;border-radius:20px}
+.hcAce:has([data-ace-open="main"]:is([aria-expanded="true"],:focus-visible)) .hcAceCard [data-slot="main"],.hcAce:has([data-ace-open="0"]:is([aria-expanded="true"],:focus-visible)) .hcAceCard [data-slot="0"],.hcAce:has([data-ace-open="1"]:is([aria-expanded="true"],:focus-visible)) .hcAceCard [data-slot="1"],.hcAce:has([data-ace-open="2"]:is([aria-expanded="true"],:focus-visible)) .hcAceCard [data-slot="2"],.hcAce:has([data-ace-open="3"]:is([aria-expanded="true"],:focus-visible)) .hcAceCard [data-slot="3"]{outline:2px solid var(--primary);outline-offset:4px}
+/* the outlines go round each space with 4 to spare, not inside it, their corners following the space's (Matt, 4 Dec: "the
+   highlight boxes are too small"); the big reading's space spans the card, not only its words */
+#app .hcAceCard [data-slot="main"]{align-self:stretch}
 .hcAceList{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--ha-space-4);align-items:start;border-radius:var(--r-card)}
 .hcAceList.hcOver{outline:2px dashed var(--primary);outline-offset:4px}
 .hcAceGroup .activityRows{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ha-space-1)}
