@@ -2,7 +2,7 @@
 
 Read this before drawing or building any HomeCore element. Every number is a pixel.
 
-The source of truth is the "Home Assistant design tokens testing" chat, Design 01 (`~/Desktop/design-01`: `README.md` "Sizes" and "was → now", `src/rules.ts`), plus Matt's own decisions on the demo, which are dated below. Every size and space is on the 4 px scale (Home Assistant's `--ha-space-*` tokens: 4, 8, 12, 16, 20, 24, 32, 48). The one exception is the 0.4 hairline. When the demo and this file disagree, the demo is wrong: fix the demo. Section 21 lists where it still differs.
+**Where the numbers live.** Every size, space, corner and colour that Home Assistant will get is in [Design 01](https://github.com/mbb365/design-01) (`~/Desktop/design-01`): its `README.md` "Sizes" and "What changes (was → now)", and `src/rules.ts`. The Phase 1 chat ("Home Assistant design tokens testing") owns it. This file doesn't copy those numbers. It covers what's HomeCore-only: the board and its sizes in rows, Home's type, area cards, data tiles, weather, edit mode and the popups by kind. It names Design 01's parts where it leans on them. If this file and Design 01 disagree, Design 01 wins. If the demo disagrees with either, the demo is wrong: fix the demo. Section 21 lists where it still differs. Who does what across the HomeCore chats is in `~/Desktop/homecore-hub/ROLES.md`.
 
 ## 1. One shape
 
@@ -13,12 +13,7 @@ Every element is the same shape:
 
 Size changes how much space there is. Width changes how many columns it takes. Nothing else changes. A page is a collection of these elements on one grid.
 
-Two families. Corners nest: inner corner = outer corner − the padding between them.
-
-- **Tile**: nests inside cards. One row: corner 24, padding 8. With controls: corner 28, padding 16.
-- **Card**: holds tiles. Corner 36, padding 12 (tile 24 + 12 = 36).
-
-Never mix the two rules.
+Two families: **tiles** nest inside **cards**. Their corners and padding are Design 01's Tile layout and Cards rules. Corners nest: inner corner = outer corner − the padding between them. Never mix the two families.
 
 ## 2. Grid
 
@@ -81,77 +76,50 @@ The two looks never swap jobs. There is never a separate switch on a tile. Text 
 
 ## 5. Tile
 
-| Rule | One row | With controls |
-|---|---|---|
-| Height | 56 (8 + 40 + 8) | rows of 72 pitch (S 128, M 200…) |
-| Corner | 24 (icon 16 + 8) | 28 |
-| Padding | 8 all round | 16 all round (12 head to controls) |
-| Gap between controls | | 12 |
-| Edge | none (cards keep their 0.4 line) | none |
-| Hover | the tile fill, no edge line | the tile fill |
-| Background | card colour (`--card`) | `--card` |
-| Width | 252 in a column; two to a row inside a card | |
+Design 01's **Tile layout** rule: one-row tiles, tiles with controls, their corners, padding, icon and edge. HomeCore adds:
+
+- A tile's hover is its fill, with no edge line.
+- A tile is 252 wide in a column, or two to a row inside a card.
+- A tile with controls grows by one row (72) per control it shows.
 
 ## 6. Card
 
-| Rule | Value |
-|---|---|
-| Corner | 36 |
-| Padding | 12 all round |
-| Title | Geist 500, 18 / 1.2, −0.02em (on Home: 20 / 500, the greeting's style, Matt 3 Dec) |
-| Title place | 16 down, 28 in (card 12 + 16), 16 above the content |
-| Gap between tiles inside | 8 for rows of favourites and summaries; 12 between cards in a section |
-| Background | `--card` |
-| Edge | hairline 0.4 |
+Design 01's **Cards**, **Sections** and **Titles** rules: the corner, padding, edge, title size and where the title sits. HomeCore adds:
 
-A card of tiles fills its height: as many rows of tiles as fit at 56 or taller, every row the same height. A card never squeezes what it holds; it scrolls sideways instead. Cards inside popups and on settings pages have no background or edge.
+- On Home, card titles take the greeting style (section 11).
+- Favourites and summaries are each one card of rows, 8 apart, with no title (Design 01's **Grouped favourites** and **Grouped summaries**).
+- A card of tiles fills its height: as many rows of tiles as fit at 56 or taller, every row the same height. A card never squeezes what it holds; it scrolls sideways instead.
+- Cards inside popups and on settings pages have no background or edge (Design 01's **Cards inside popups and settings**).
 
 ## 7. Controls
 
-All controls sit in the tile's Space, full width, 12 apart.
+Design 01's **Controls**, **Segments**, **Buttons**, **Switch** and **Fields** rules: every control, button and field height, corner, segment inset, and the switch's size and knob. HomeCore adds:
 
-| Control | Height | Corner | Notes |
-|---|---|---|---|
-| Track (brightness, warmth, colour, tilt) | 44 | 16 | the level is the filled part |
-| Segments (modes, playback, tabs) | 44 | 16 | 4 padding, each segment corner 12 |
-| Stepper (− value +) | 44 | 16 | |
-| Blocks (cover positions) | 44 | 16 | 4 padding, 4 gap |
-| Chips (rooms, presets) | 40 | 16 | padding 0 12, gap 8, Geist 600 14 / 20 |
-| Button | 44 | 16 | padding 0 16, Geist 600 14 / 20 |
-| Pill | 24 | 12 | padding 0 12, Geist 600 12 / 16 |
-| Field / search | 44 | 16 | 0.4 hairline; label above it, 12, 8 apart; fields 16 apart; focus is a blue ring |
-| Switch | 40 × 24, knob 20 | full | D-shaped knob, flat on the side facing the middle; off: line track, knob in the text colour; on: #03A9F4 track, white knob. Only in settings rows |
-
-Control fill is `--tile`, with the hairline. Segments and the stepper's buttons sit 4 inside their track, so their corner is 12.
-
-What's picked (a chosen segment, tab or chip, a primary button, a ticked box, the power when on) is Home Assistant's blue, #03A9F4, with white on it, in both modes (Matt, 3 Dec: "just all the same Home Assistant blue"). Tooltips, toasts and badges aren't picks: they keep the ink fill.
+- All controls sit in the tile's Space, full width, 12 apart.
+- HomeCore's controls are the track (brightness, warmth, colour, tilt: the level is the filled part), segments (modes, playback, tabs), the stepper (− value +), blocks (cover positions, 4 apart inside), chips (rooms, presets; 40 tall) and the pill (24, for menus).
+- Control fill is `--tile`, with the hairline.
+- The switch's knob is D-shaped, flat on the side facing the middle. Off: a line track, knob in the text colour. On: Home Assistant's blue, white knob. Switches live only in settings rows.
+- **What's picked** (a chosen segment, tab or chip, a primary button, a ticked box, the power when on) is Home Assistant's blue, #03A9F4, with white on it, in both modes (Matt, 3 Dec: "just all the same Home Assistant blue"). Design 01 has a picked segment in the card fill, so Phase 1 decides which one Home Assistant gets; the demo shows the blue. Tooltips, toasts and badges aren't picks: they keep the ink fill.
 
 ## 8. Rows
 
-A row is a head laid flat: icon button 40, name, then the value on the right.
+Design 01's **Rows** and **Tables** rules: row height, padding, gap, corner, list inset, and table rows, cells and lines. HomeCore adds:
 
-| Rule | Value |
-|---|---|
-| Height | 56 (64 with two lines of text) |
-| Padding | 8 above and below, 12 at the sides |
-| Gap | 12 |
-| Corner (and hover) | 24 |
-| List inside its card | 12 in; words 28 in, lined up with the card title |
-| Space under the last row of a card | 12 |
-
-Rows live inside cards (favourites, readings, activity) and in lists. Favourites and summaries are each one card of rows, 8 apart both ways, with no title. In a Wide card rows run two per line, so four favourites make an M card. On a phone the summaries and favourites are each one full-width card of rows, two per line.
-
-**Tables** have no card around them: rows 56, cell padding 12, content 24 from the edge, a 0.4 hairline between rows.
+- A row is a head laid flat: icon button, name, then the value on the right.
+- Rows live inside cards (favourites, readings, activity) and in lists. In a Wide card rows run two per line, so four favourites make an M card. On a phone, the summaries and favourites are each one full-width card of rows, two per line.
+- A table's fields and buttons sit centred in its 56 rows.
 
 ## 9. Popups
 
+Design 01's **Popups** rule: corner, padding, header and space between parts. HomeCore adds:
+
 | Rule | Value |
 |---|---|
-| Popup | 440 wide, centred, padding 20, 16 between parts, corner 36 (a device's more info: 480 × 660) |
+| Popup | 440 wide, centred (a device's more info: 480 × 660) |
 | Sheet | 640 wide, from the bottom |
-| On a phone | always a bottom sheet, corner 36 top only |
-| Head row | 40 tall, 20 in: head on the left, close on the right. Stays in place when what's under it scrolls; the content passes beneath with a 24 fade under the head (only once something is scrolled) |
-| Button bar (tabs, light modes) | 44, corner 16; the picked one a 36 box, corner 12 |
+| On a phone | always a bottom sheet, rounded at the top only |
+| Head row | head on the left, close on the right; it stays put while what's under it scrolls, and the content passes beneath with a 24 fade (only once something is scrolled) |
+| Button bar (tabs, light modes) | Design 01's popup button bar |
 | Details side panel | 300 wide, 12 from the popup, same height; slides over the popup under 800 wide |
 | Summary popup | min(1040, screen − 32) wide, padding 48 (20 / 16 on phones), 32 between groups |
 
@@ -190,20 +158,21 @@ Geist only. Home uses five styles (Matt, 3 Dec: option D), and the rest of the d
 
 ## 12. Colour
 
-| Token | Dark | Light | Use |
-|---|---|---|---|
-| `--bg` | #090909 | #EEEBE8 | the page |
-| `--card` | #222222 | #FBF9F6 | cards, tiles, popups, the tray |
-| `--tile` | | | controls and inputs inside a tile or card |
-| `--line` | | | the 0.4 hairline |
-| `--text` | #D9D9D9 | #26221E | words, titles, names, big readings |
-| `--muted` | #969696 | #6A625A | secondary words only |
-| `--hc-icon`, `--hc-icon-ink` | #3A3A3A | #E6E6E6 | icon buttons: a grey chip, glyph in the text colour |
-| `--primary` | #03A9F4 | #03A9F4 | the one accent: switches when on, picks, primary buttons |
+Design 01's **Colours** rule holds the palette: page, card, text and muted for both modes, the accent, icon chips, tints for devices that are on, and alerts. HomeCore adds:
 
-Light mode has two text tones only, the text colour and muted (Matt, 3 Dec: titles and names lost their own #55504A).
+| Token | Use |
+|---|---|
+| `--bg` | the page |
+| `--card` | cards, tiles, popups, the tray |
+| `--tile` | controls and inputs inside a tile or card |
+| `--line` | the 0.4 hairline |
+| `--text` | words, titles, names, big readings |
+| `--muted` | secondary words only |
+| `--hc-icon`, `--hc-icon-ink` | icon buttons: a grey chip, glyph in the text colour |
+| `--primary` | the one accent: switches when on, picks, primary buttons |
 
-Icon buttons are grey everywhere. A device that's on shows a soft tint of its kind's colour (55% white) with a richer icon; a white light uses amber (255 170 0). Alerts (smoke, leak, unlocked, triggered) are a solid red #E53935 chip with a white icon. Nothing else is coloured.
+- Light mode has two text tones only, the text colour and muted (Matt, 3 Dec: titles and names lost their own #55504A).
+- Icon buttons are grey everywhere. Nothing is coloured except devices that are on, alerts and the accent.
 
 ## 13. What never happens
 
