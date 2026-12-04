@@ -1017,7 +1017,9 @@ export function mountTestFocus(root, { config, getHass }) {
     has(id, STOP) && ['stop', 'Stop', 'stop_cover', false],
     has(id, CLOSE_COVER) && ['close', 'Close', 'close_cover', v <= 0 && !moving],
   ].filter(Boolean).map(([icon, label, service, off]) => '<button type="button" data-act="' + act('cover', service, id) + '" aria-label="' + label + '"' + (off ? ' disabled' : '') + '>' + COVER_BUTTONS[icon] + '</button>').join('') + '</div>';
-  const iconButton = (id, s) => '<button class="tfIcon' + (s.art ? ' art' : '') + '" type="button" data-act="' + s.button.act + '" aria-label="' + esc(s.button.label) + '"' +
+  // an icon that opens its device instead of switching it (a lock's) opens its more-info, and in that popup is only a picture
+  const iconButton = (id, s, inPop = false) => s.button.more && inPop ? '<div class="tfIcon" aria-hidden="true"' + iconSlot(id, s.icon) + '></div>'
+    : '<button class="tfIcon' + (s.art ? ' art' : '') + '" type="button" ' + (s.button.more ? 'data-more="' + esc(s.button.more) + '"' : 'data-act="' + s.button.act + '"') + ' aria-label="' + esc(s.button.label) + '"' +
     (s.art ? ' style="background-image:url(&quot;' + esc(s.art) + '&quot;)"' : iconSlot(id, s.icon)) + '></button>';
   // the name and value open more-info
   const nameButton = (id, state = true) => '<button class="tfName" type="button" data-more="' + esc(id) + '" aria-label="' + esc(nameOf(id) + ', ' + valueOf(id) + '. More info') + '"><span class="activityRowName">' + esc(nameOf(id)) + '</span>' + (state ? '<span class="activityRowMeta">' + esc(valueOf(id)) + '</span>' : '') + '</button>';
@@ -1191,7 +1193,9 @@ export function mountTestFocus(root, { config, getHass }) {
     if (d === 'lock') {
       // lock, unlock and, if the door can, open it
       const locked = st.state === 'locked';
-      return { on: !locked, tone: 'heat', button: { act: act('lock', locked ? 'unlock' : 'lock', id), label: (locked ? 'Unlock ' : 'Lock ') + nameOf(id) }, parts: ['controls'], sections: [
+      // its icon isn't a switch: it opens the lock, where it's locked and unlocked (Matt, 4 Dec: "the lock icon button is
+      // not a toggle switch. You have to open it up to control it")
+      return { on: !locked, tone: 'heat', button: { more: id, label: nameOf(id) + ', ' + valueOf(id) + '. More info' }, parts: ['controls'], sections: [
         buttons('tfSeg', nameOf(id), [
           { label: 'Lock', act: act('lock', 'lock', id), pressed: locked },
           { label: 'Unlock', act: act('lock', 'unlock', id), pressed: st.state === 'unlocked' },
@@ -1283,7 +1287,7 @@ export function mountTestFocus(root, { config, getHass }) {
     if (lock) {
       const locked = states[lock].state === 'locked';
       keys.push({ key: 'lock', kind: 'control', tone: 'heat', light: locked ? '' : colourVars([230, 74, 25]), icon: areaGlyph('', locked ? 'mdi:lock' : 'mdi:lock-open-variant'), label: inRoom(r, lock), value: locked ? 'Locked' : 'Unlocked', short: locked ? 'Locked' : 'Unlocked', on: !locked,
-        acts: [['lock', locked ? 'unlock' : 'lock', lock]], aria: (locked ? 'Unlock ' : 'Lock ') + nameOf(lock) });
+        aria: nameOf(lock) + ', ' + (locked ? 'locked' : 'unlocked') + '. Open' }); // no switch: it opens (Matt, 4 Dec)
     }
     if (r.plugs.length) keys.push({ key: 'plugs', kind: 'control', tone: 'blue', light: plugsOn.length ? colourVars([255, 193, 7]) : '', icon: areaGlyph('', 'mdi:power-plug'), label: 'Plugs', value: plugsOn.length ? plugsOn.length + ' of ' + r.plugs.length + ' on' : 'All off', short: plugsOn.length ? plugsOn.length + ' on' : 'Off', on: plugsOn.length > 0,
       acts: r.plugs.map((id) => ['switch', plugsOn.length ? 'turn_off' : 'turn_on', id]), aria: (plugsOn.length ? 'Turn off' : 'Turn on') + ' the plugs in ' + r.name });
@@ -1412,7 +1416,7 @@ export function mountTestFocus(root, { config, getHass }) {
     const st = states[item];
     if (!st) return null;
     const d = item.split('.')[0], rgb = kindRgb(item), s0 = st.state;
-    const acts = SWITCHED.includes(d) ? [[d, 'toggle', item]] : d === 'cover' ? [['cover', s0 === 'closed' ? 'open_cover' : 'close_cover', item]] : d === 'lock' ? [['lock', s0 === 'locked' ? 'unlock' : 'lock', item]] : null;
+    const acts = SWITCHED.includes(d) ? [[d, 'toggle', item]] : d === 'cover' ? [['cover', s0 === 'closed' ? 'open_cover' : 'close_cover', item]] : null; // a lock opens, it isn't switched (Matt, 4 Dec)
     const on = Boolean(rgb) || s0 === 'on';
     return { key: 'ent:' + item, more: item, kind: 'control', tone: d === 'light' ? 'light' : 'blue', light: rgb ? colourVars(rgb) : '', icon: areaGlyph(item), label: inRoom(r, item), value: valueOf(item), on,
       acts, aria: (on ? 'Turn off ' : 'Turn on ') + nameOf(item) };
@@ -1534,7 +1538,7 @@ export function mountTestFocus(root, { config, getHass }) {
     const meta = area ? String(say ?? valueOf(id)).split(' · ')[0] : (say ?? valueOf(id));
     const icon = spec?.icon || iconFor(id);
     return '<div class="activityRow' + (button ? ' tfPlug' : '') + (on ? ' on' : '') + (star ? ' tfPick' : '') + (alert ? ' alert' : '') + '" data-k="' + esc((area ? 'fav:' : 'row:') + id) + '" data-tone="' + (d === 'light' ? 'light' : spec?.tone || 'blue') + '"' + lightAttrs(id) + '>' +
-      (button && !star ? '<button class="tfIcon" type="button" data-act="' + button.act + '" aria-label="' + esc(button.label) + '"' + iconSlot(id, icon) + '></button>' : '<div class="tfIcon" aria-hidden="true"' + iconSlot(id, icon) + '></div>') +
+      (button && !star ? '<button class="tfIcon" type="button" ' + (button.more ? 'data-more="' + esc(button.more) + '"' : 'data-act="' + button.act + '"') + ' aria-label="' + esc(button.label) + '"' + iconSlot(id, icon) + '></button>' : '<div class="tfIcon" aria-hidden="true"' + iconSlot(id, icon) + '></div>') +
       '<button class="tfName" type="button" data-more="' + esc(id) + '" aria-label="' + esc(name + ', ' + meta + '. More info') + '"><span class="activityRowName">' + esc(name) + '</span><span class="activityRowMeta">' + esc(meta) + '</span></button>' +
       (star ? starButton(id) : '') + '</div>';
   }
@@ -4881,7 +4885,7 @@ export function mountTestFocus(root, { config, getHass }) {
       // its icon, big, is the switch (Matt, 11 Nov; rules popup.device, popup.sheet): the tile's icon button at 240,
       // toggling like the tile's
       const s = ACTION_DOMAINS.includes(d) || TOGGLES.includes(d) ? specFor(id) : quickSpec(id);
-      return s?.button ? '<div class="tfMoreSpace tfMoreSwitch' + (s.on ? ' on' : '') + '"' + (s.tone ? ' data-tone="' + s.tone + '"' : '') + lightAttrs(id) + '>' + iconButton(id, s) + '</div>' : '';
+      return s?.button ? '<div class="tfMoreSpace tfMoreSwitch' + (s.on ? ' on' : '') + '"' + (s.tone ? ' data-tone="' + s.tone + '"' : '') + lightAttrs(id) + '>' + iconButton(id, s, true) + '</div>' : '';
     }
     if (d === 'cover') return '<div class="tfMoreSpace tfMoreFill"><div data-cover-art="' + esc(id) + '"></div></div>';
     if (d === 'light' && dacFor(id)) return '<div class="tfMoreSpace tfMoreFill"><div class="tfDacPad" data-dac="more:' + esc(id) + '"></div></div>';
@@ -4907,7 +4911,7 @@ export function mountTestFocus(root, { config, getHass }) {
   const popMarker = (kind, id, pct, label, text) => '<div class="tfBar tfPopBar ' + kind + '" role="slider" tabindex="0" aria-label="' + esc(label) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct ?? 0) + '"' + (text ? ' aria-valuetext="' + esc(text) + '"' : '') + ' data-drag="' + esc(kind + '|' + id) + '">' +
     (text ? '<output class="tfBarVal mid">' + esc(text) + '</output>' : '') + (pct == null ? '' : '<b style="left:' + pct + '%"></b>') + '</div>';
   // the big switch: the tile's icon button, 224 (an off one the tile's chip with its hairline, its glyph in the text colour)
-  const popSwitch = (id, s) => '<div class="tfMoreSpace tfMoreSwitch' + (s.on ? ' on' : '') + '"' + (s.tone ? ' data-tone="' + s.tone + '"' : '') + lightAttrs(id) + '>' + iconButton(id, s) + '</div>';
+  const popSwitch = (id, s) => '<div class="tfMoreSpace tfMoreSwitch' + (s.on ? ' on' : '') + '"' + (s.tone ? ' data-tone="' + s.tone + '"' : '') + lightAttrs(id) + '>' + iconButton(id, s, true) + '</div>';
   // the data: the main number and its unit at the top, its facts spread under it
   const popData = (big, unit, facts) => '<div class="tfMoreSpace"><div class="tfMoreBig"><span class="tfMoreNum">' + esc(big) + '</span>' + (unit ? '<span class="tfMoreUnit">' + esc(unit) + '</span>' : '') + '</div>' +
     '<div class="tfMoreFacts">' + facts.filter(([, v]) => v != null && v !== '').map(([k, v]) => '<div class="tfMoreFact"><span>' + esc(k) + '</span><span>' + esc(v) + '</span></div>').join('') + '</div></div>';
