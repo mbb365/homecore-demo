@@ -924,6 +924,13 @@ button.tfAreaIcon{cursor:pointer}
    (were grey) */
 #app.house :is(.tfIcon,.activityRowIcon,.tfAreaIcon,.tfRoomIcon){--chip-hi:.0375;background-image:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,var(--chip-hi)),inset 0 -1px 0 color-mix(in srgb,currentColor 3%,transparent),inset 0 -3px 6px color-mix(in srgb,currentColor 3.5%,transparent)}
 #app.house :is(.on[data-light] .tfIcon,.tfIcon.on[data-light],.tfACTile .tfIcon[data-light],.on[data-tone="alarm"] .tfIcon,.tfIcon[data-light]){--chip-hi:.1375}
+/* an icon that opens its more info rather than switching something (a lock, an area card's lights or thermostat, a space on an area
+   card whose icon isn't its switch) is drawn
+   as a summary's: no fill, only the chip's faint sheen and edge, its icon in its own colour while it's on (Matt, 6 Dec:
+   "put the summaries style shadow on the buttons icons that open a more info and aren't binary action icons") */
+#app.house :is(.tfIcon[data-more],.tfIcon[data-sec-more],.tfRoomDev>span.tfIcon){background-color:transparent!important;color:var(--hc-icon-ink)!important}
+#app.house :is(.tfIcon[data-more],.tfIcon[data-sec-more],.tfRoomDev>span.tfIcon):is([data-light],[data-light] *){color:var(--bare-d,var(--hc-icon-ink))!important}
+#app.house.light :is(.tfIcon[data-more],.tfIcon[data-sec-more],.tfRoomDev>span.tfIcon):is([data-light],[data-light] *){color:var(--bare-l,var(--hc-icon-ink))!important}
 /* widgets with an action zone (Matt, 9 Nov): XL (5 rows) on the Weather page, so the callouts show under the zone;
    on the dashboard L is the zone alone, XL adds the callouts; M shows the three callout lines (Matt, 9 Nov) under the reading; S keeps the reading and its parts as before */
 #app.tfWeatherOpen .tfBento.tfPegs .wbItem[data-xl]{grid-row:span 5}
