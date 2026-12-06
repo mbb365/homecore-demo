@@ -1204,9 +1204,10 @@ export function mountTestFocus(root, { config, getHass }) {
       ] };
     }
     if (d === 'alarm_control_panel') {
-      // off, then each way it can arm
+      // off, then each way it can arm; its icon opens it, as a lock's does, and isn't a switch (Matt, 6 Dec: "the alarm
+      // would be the same thing")
       const off = st.state === 'disarmed';
-      return { on: !off, tone: st.state === 'triggered' ? 'alarm' : 'blue', button: { act: act('alarm_control_panel', off ? 'alarm_arm_away' : 'alarm_disarm', id), label: off ? 'Arm ' + nameOf(id) + ', away' : 'Disarm ' + nameOf(id) }, parts: ['controls'], sections: [
+      return { on: !off, tone: st.state === 'triggered' ? 'alarm' : 'blue', button: { more: id, label: nameOf(id) + ', ' + valueOf(id) + '. More info' }, parts: ['controls'], sections: [
         buttons('tfSeg', nameOf(id), ALARM_MODES.filter(([, , , bit]) => !bit || has(id, bit)).map(([state, label, service]) => ({ label, act: act('alarm_control_panel', service, id), pressed: st.state === state }))),
       ] };
     }

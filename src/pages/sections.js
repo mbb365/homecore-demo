@@ -234,7 +234,7 @@ export function renderSections(page, ctx) {
       // its actions: the icon (Toggle unless set) and the rest of it (More info unless set)
       // a lock is never switched from its icon: Toggle opens it instead (Matt, 4 Dec: "the lock icon button is not a toggle
       // switch. You have to open it up to control it")
-      const act = (a, fallback) => { const x = a?.action || fallback; return x === 'toggle' && TOGGLES.concat(['cover']).includes(id.split('.')[0]) ? ' data-sec-toggle="' + esc(id) + '"' : x === 'more-info' || (x === 'toggle' && id.startsWith('lock.')) ? ' data-sec-more="' + esc(id) + '"' : ' data-sec-none'; };
+      const act = (a, fallback) => { const x = a?.action || fallback; return x === 'toggle' && TOGGLES.concat(['cover']).includes(id.split('.')[0]) ? ' data-sec-toggle="' + esc(id) + '"' : x === 'more-info' || (x === 'toggle' && /^(lock|alarm_control_panel)\./.test(id)) ? ' data-sec-more="' + esc(id) + '"' : ' data-sec-none'; };
       const pic = c.show_entity_picture && attr(id).entity_picture, hex = COLOURS.find((x) => x[0] === c.color)?.[2];
       const chipAttrs = pic ? '' : slot(id, c.icon) + (hex && on ? ' data-light style="' + homecore.tint(hex) + '"' : '');
       const iconBtn = '<button class="tfIcon hcSecIconBtn" type="button"' + act(c.icon_tap_action, 'toggle') + ' aria-label="' + esc(name) + '"' + chipAttrs + '>' + (pic ? '<img src="' + esc(pic) + '" alt="">' : '') + '</button>';
@@ -266,7 +266,7 @@ export function renderSections(page, ctx) {
     };
     if (t === 'button') {
       if (!st(c.entity)) return missing(c);
-      return '<button class="card hcSecButton' + (isOn(c.entity) ? ' on' : '') + '" type="button" ' + (c.entity.startsWith('lock.') ? 'data-sec-more' : 'data-sec-toggle') + '="' + esc(c.entity) + '"' + (c.entity.startsWith('light.') ? ' data-tone="light"' : '') + '>' +
+      return '<button class="card hcSecButton' + (isOn(c.entity) ? ' on' : '') + '" type="button" ' + (/^(lock|alarm_control_panel)\./.test(c.entity) ? 'data-sec-more' : 'data-sec-toggle') + '="' + esc(c.entity) + '"' + (c.entity.startsWith('light.') ? ' data-tone="light"' : '') + '>' +
         (c.show_icon !== false ? '<span class="tfIcon"' + slot(c.entity, c.icon) + '></span>' : '') + (c.show_name !== false ? '<span class="activityRowName">' + esc(c.name || nameOf(c.entity)) + '</span>' : '') + '</button>';
     }
     if (t === 'entities') {
