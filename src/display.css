@@ -1714,3 +1714,14 @@ button.tfAreaIcon{cursor:pointer}
 /* the overview's type, option D (Matt, 3 Dec): area names and card titles at the greeting's size and weight, 20 / 500, so
    Home has the home's name, the greeting (with the clock, the weather and these), tile names, tile statuses and the big reading */
 #app #homeView :is(.activityTitle,.tfRoomTile>.tfActionHead .tfName>.activityRowName){font:500 20px/1.2 var(--font-tile);letter-spacing:0}
+
+/* Edit Home page → Large callouts off (Matt, 7 Dec: "removes the large call out datapoints from the area tiles and keeps
+   them all uniform"): no area card on Home has the big reading; each has its reading small under its name, as the wide
+   ones do, and its devices at its foot */
+#app.tfOverview.hcNoCallouts #homeView .tfRoomTile .tfRoomReading{display:none!important}
+#app.tfOverview.hcNoCallouts #homeView .tfRoomTile .tfActionHead .activityRowMeta{display:block!important}
+#app.tfOverview.hcNoCallouts #homeView .tfRoomTile .tfRoomInline{display:inline!important}
+#app.tfOverview.hcNoCallouts #homeView .tfRoomTile[data-cols="1"]:not([data-shrunk]) .tfRoomDevices{display:flex!important;flex-wrap:wrap}
+/* Device icons off: a smaller area as a tile, 16 in all round (Matt, 7 Dec: "pad them 16 inside"), its corner the area
+   cards' */
+#app.tfBoard .tfBoardItem.tfAction.tfRoomTile[data-shrunk]{justify-content:center;padding:var(--ha-space-4);border-radius:28px}

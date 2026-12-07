@@ -2412,6 +2412,7 @@ export function mountTestFocus(root, { config, getHass }) {
     let top = 0;
     const strip = favsStrip();
     app.classList.toggle('hcSumsFit', sumsFit());
+    app.classList.toggle('hcNoCallouts', prefs.home?.callouts === false); // Edit Home page → Large callouts off
     app.classList.toggle('hcFavStrip', strip);
     const heads = shown.filter((it) => HEAD.includes(it.key) || (strip && it.key === 'favs'));
     heads.sort((a, b) => ['title', 'sums', 'favs'].indexOf(a.key) - ['title', 'sums', 'favs'].indexOf(b.key));
@@ -2492,13 +2493,21 @@ export function mountTestFocus(root, { config, getHass }) {
     const RANKED = 3, rankIds = overviewRooms().map((r) => 'room:' + r.id);
     const ranked = (it) => mixed && rankIds.indexOf(it.key) > -1 && rankIds.indexOf(it.key) < RANKED;
     const bigs = (f) => f.cards.filter(ranked).length;
+    /* Device icons off (Edit Home page; Matt, 7 Dec: "the other ones… should shrink in size. So they should become more
+       tile sized, but we can still keep that same padding"; "pad them 16 inside"): every area but the large ones is a row
+       of its own, its name and reading 16 in all round (72: the 40 icon and 16 above and below), 16 from the next; a large
+       one is as many of those rows as come nearest its size (two, 160, for Small), so the small ones line up beside it.
+       Not on a phone */
+    const shrink = prefs.home?.areaDevices === false && !phone;
+    const unit = shrink ? 40 + 2 * haSpace(4) : ch; // a row of the grid: a shrunk card, or a whole card
+    const bigRows = shrink ? Math.max(2, Math.round((ch + gap) / (unit + gap))) : 1;
     // a group's cards in its own columns (c), each in the first free cell from the top left; a big one two by two (on a
     // phone the whole width). Gives each card's place inside the group, and the group's height
     const pack = (f, c, w) => {
       const taken = new Set(), at = [];
       f.cards.forEach((it) => {
         // a large one is two wide, as tall as the others (Matt, 18 Nov: "why is the living room SO big?")
-        const big = ranked(it) && c >= 2, sc = big ? 2 : 1, sr = 1;
+        const big = ranked(it) && c >= 2, sc = big ? 2 : 1, sr = shrink && !big ? 1 : bigRows;
         it.el.classList.add('tfBoardItem');
         it.el.dataset.cols = sc; it.el.toggleAttribute('data-narrow', false);
         for (let r = 0; ; r++) {
@@ -2509,12 +2518,12 @@ export function mountTestFocus(root, { config, getHass }) {
       const rowsN = Math.max(0, ...at.map((p) => p.r + p.sr));
       // in Bento a card with nothing under it grows down to the group's foot, so the box has no hole (not on a phone,
       // where each row is as tall as it needs)
-      if (bento && !phone && !mixed) at.forEach((p) => { while (p.r + p.sr < rowsN && !taken.has((p.r + p.sr) + ',' + p.c) && p.sc === 1) { taken.add((p.r + p.sr) + ',' + p.c); p.sr++; } });
+      if (bento && !phone && !mixed && !shrink) at.forEach((p) => { while (p.r + p.sr < rowsN && !taken.has((p.r + p.sr) + ',' + p.c) && p.sc === 1) { taken.add((p.r + p.sr) + ',' + p.c); p.sr++; } });
       // its rows as the dashboard counts them (a big one, or one grown down in Bento, more), so it shows what the dashboard's
       // area card shows at that size
-      at.forEach((p) => { p.it.el.dataset.rows = Math.min(5, p.sr * dims.rows); Object.assign(p.it.el.style, { width: (p.sc * w + (p.sc - 1) * gap) + 'px', height: (p.sr * ch + (p.sr - 1) * gap) + 'px' }); });
+      at.forEach((p) => { p.it.el.dataset.rows = Math.min(5, shrink ? p.sr : p.sr * dims.rows); p.it.el.toggleAttribute('data-shrunk', shrink && p.sr === 1); Object.assign(p.it.el.style, { width: (p.sc * w + (p.sc - 1) * gap) + 'px', height: (p.sr * unit + (p.sr - 1) * gap) + 'px' }); });
       // a phone's row as tall as its tallest card, measured once they've all let go of their old height
-      const rowH = [...Array(rowsN)].map(() => ch);
+      const rowH = [...Array(rowsN)].map(() => unit);
       const rowY = []; let y = headH(f);
       rowH.forEach((h, r) => { rowY[r] = y; y += h + gap; });
       return { h: y - (rowsN ? gap : 0), places: at.map((p) => ({ it: p.it, x: p.c * (w + gap), y: rowY[p.r], w: p.sc * w + (p.sc - 1) * gap, h: rowH.slice(p.r, p.r + p.sr).reduce((a, b) => a + b, 0) + (p.sr - 1) * gap })) };
@@ -2602,7 +2611,7 @@ export function mountTestFocus(root, { config, getHass }) {
          ones in the column beside that, the rest in rows underneath (Living Room, Bathroom, Dining room; Kitchen, Balcony,
          Workshop; Bedroom, Office, Laundry; then Spare room, Storage, Hallway). Where four columns don't fit beside the cards, as before */
       const quarter = cw; // each a column of the page's grid, the size the cards already are (Matt, 26 Nov: "sticking to those sizes")
-      if (!byFloor && mixed && prefs.home?.fitTogether && !phone && floors.length === 1 && n >= 4 && bigs(floors[0])) {
+      if (!byFloor && mixed && prefs.home?.fitTogether && !phone && !shrink && floors.length === 1 && n >= 4 && bigs(floors[0])) {
         const f = floors[0], big = f.cards.filter(ranked), small = f.cards.filter((it) => !ranked(it)), k = big.length;
         const nextCol = small.slice(0, k), lastCol = small.length > 2 * k ? small.slice(small.length - k) : small.slice(k), rest = small.slice(k, small.length - lastCol.length);
         const at = [...big.map((it, r) => ({ it, r, c: 0, sc: 2 })), ...nextCol.map((it, r) => ({ it, r, c: 2, sc: 1 })), ...lastCol.map((it, r) => ({ it, r, c: 3, sc: 1 })),
@@ -2610,7 +2619,7 @@ export function mountTestFocus(root, { config, getHass }) {
         const rowsN = Math.max(0, ...at.map((q) => q.r + 1));
         at.forEach((q) => {
           q.it.el.classList.add('tfBoardItem');
-          q.it.el.dataset.cols = q.sc; q.it.el.dataset.rows = dims.rows; q.it.el.toggleAttribute('data-narrow', false);
+          q.it.el.dataset.cols = q.sc; q.it.el.dataset.rows = dims.rows; q.it.el.toggleAttribute('data-narrow', false); q.it.el.toggleAttribute('data-shrunk', false);
           Object.assign(q.it.el.style, { width: (q.sc * quarter + (q.sc - 1) * gap) + 'px', height: ch + 'px' });
         });
         place(f, { w: aW, places: at.map((q) => ({ it: q.it, x: q.c * (quarter + gap), y: q.r * (ch + gap), w: q.sc * quarter + (q.sc - 1) * gap, h: ch })) }, aX, top);
@@ -3118,6 +3127,12 @@ export function mountTestFocus(root, { config, getHass }) {
         (areaLayout() === 'bento' ? '<div class="hcHeLine"><span class="activityRowName">Floors as boxes</span>' + sw(prefs.home?.bentoBoxes !== false, 'Floors as boxes', 'data-he-flag="bentoBoxes"') + '</div>' +
           '<div class="hcHeLine"><span class="activityRowName">Mixed sizes</span>' + sw(prefs.home?.bentoMixed !== false, 'Mixed sizes', 'data-he-flag="bentoMixed"') + '</div>' : '') +
         homeSeg('Area cards', 'data-he-area-size', areaSize(), [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']]) +
+        // the big reading on each area card, or every card alike, its reading small under its name (Matt, 7 Dec: "a toggle…
+        // that removes the large call out datapoints from the area tiles and keeps them all uniform")
+        '<div class="hcHeLine"><span class="activityRowName">Large callouts</span>' + sw(prefs.home?.callouts !== false, 'Large callouts', 'data-he-flag="callouts"') + '</div>' +
+        // and the smaller areas' devices' icons, or none, each then a tile's height, its name and reading (Matt, 7 Dec: "just
+        // for the ones that aren't the main ones… they should shrink in size"; layoutHome)
+        '<div class="hcHeLine"><span class="activityRowName">Device icons</span>' + sw(prefs.home?.areaDevices !== false, 'Device icons', 'data-he-flag="areaDevices"') + '</div>' +
         // Fit together (Matt, 17 Nov): the areas as a neat block, not spread over every column that fits
         '<div class="hcHeLine"><span class="activityRowName">Fit together</span>' + sw(!!prefs.home?.fitTogether, 'Fit together', 'data-he-fit') + '</div>',
       // Favourites on Home at all (Matt, 12 Nov: "a show favourites toggle")
