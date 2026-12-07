@@ -2413,6 +2413,7 @@ export function mountTestFocus(root, { config, getHass }) {
     const strip = favsStrip();
     app.classList.toggle('hcSumsFit', sumsFit());
     app.classList.toggle('hcNoCallouts', prefs.home?.callouts === false); // Edit Home page → Large callouts off
+    app.classList.toggle('hcNoDevices', prefs.home?.areaDevices === false); // Edit Home page → Device icons off
     app.classList.toggle('hcFavStrip', strip);
     const heads = shown.filter((it) => HEAD.includes(it.key) || (strip && it.key === 'favs'));
     heads.sort((a, b) => ['title', 'sums', 'favs'].indexOf(a.key) - ['title', 'sums', 'favs'].indexOf(b.key));
@@ -2498,7 +2499,7 @@ export function mountTestFocus(root, { config, getHass }) {
        of its own, its name and reading 16 in all round (72: the 40 icon and 16 above and below), 16 from the next; a large
        one is as many of those rows as come nearest its size (two, 160, for Small), so the small ones line up beside it.
        Not on a phone */
-    const shrink = prefs.home?.areaDevices === false && !phone;
+    const shrink = prefs.home?.areaDevices === false && prefs.home?.callouts === false && !phone; // with Large callouts off too: a tile can't hold the big reading, so Large callouts back on brings it back (Matt, 7 Dec)
     const unit = shrink ? 40 + 2 * haSpace(4) : ch; // a row of the grid: a shrunk card, or a whole card
     const bigRows = shrink ? Math.max(2, Math.round((ch + gap) / (unit + gap))) : 1;
     // a group's cards in its own columns (c), each in the first free cell from the top left; a big one two by two (on a

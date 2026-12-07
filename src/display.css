@@ -1725,3 +1725,6 @@ button.tfAreaIcon{cursor:pointer}
 /* Device icons off: a smaller area as a tile, 16 in all round (Matt, 7 Dec: "pad them 16 inside"), its corner the area
    cards' */
 #app.tfBoard .tfBoardItem.tfAction.tfRoomTile[data-shrunk]{justify-content:center;padding:var(--ha-space-4);border-radius:28px}
+/* Device icons off with Large callouts on: the smaller areas keep their size and big reading, without their devices'
+   icons; the large ones keep theirs */
+#app.tfOverview.hcNoDevices #homeView .tfRoomTile:not([data-cols="2"]) .tfRoomDevices{display:none!important}
