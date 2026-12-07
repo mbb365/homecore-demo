@@ -11,10 +11,10 @@ import { createHouse, isMadeUp, solarHistory, PLANT_RANGE } from './house.js';
 import { ICONS as HC_ICONS, svg as hcSvg } from './hc-icons.js';
 import { mountWeatherBento } from './weather-bento.js';
 import { haSpace } from './space.js';
-import { wbSmoothIcon } from './weather-bento-art.js';
 import { createCoverArt, coverKind } from './cover-art.js';
 import { cardInk, parseColour, hexRgb, rgbHex } from './look.js';
 import { M, EASE, smoothD, gridLines, drawLine, stretchTo, closeDialog, toastBody, toastIn, toaster, springStep, squash, reduced } from './motion.js';
+import { wbSmoothIcon } from './weather-bento-art.js';
 // HomeCore's icon for a Material Design one, by name (19 Nov); the demo's own inline icons use it too (demo-icons.js)
 export const HC_FROM_MDI = {
   'mdi:lightbulb': 'light', 'mdi:lamps': 'light', 'mdi:power-plug': 'plug', 'mdi:thermostat': 'thermostat', 'mdi:home-thermometer': 'thermostat',
@@ -4291,11 +4291,13 @@ export function mountTestFocus(root, { config, getHass }) {
     const id = weatherId(), st = id && states[id];
     if (!st) return '';
     const t = st.attributes?.temperature, unit = st.attributes?.temperature_unit || '';
+    const words = WX_WORDS[st.state] || cap(st.state), temp = t != null ? Math.round(t) + unit : '';
+    // a tile of its own (Matt, 7 Dec: "just make the weather part a tile"): its icon the weather card's picture (the sun on blue:
+    // Matt, 7 Dec), what it's doing and the temperature; it opens Go to Labs, where the weather page of its own is being built (Matt, 26 Nov)
     const art = wbSmoothIcon(st.state, false, st.state === 'clear-night', 'homewx'), kind = 'wb' + art.k[0].toUpperCase() + art.k.slice(1) + (art.night ? ' wbNight' : '');
-    // its icon opens Go to Labs, where the weather page of its own is being built (Matt, 26 Nov)
-    return '<span class="hcHomeWx"><button class="hcHomeWxIcon" type="button" data-labs-weather aria-label="Weather: see it in HomeCore Labs" title="Weather">' +
-      '<span class="wbWx ' + kind + '" aria-hidden="true">' + art.svg + '</span></button>' +
-      '<span class="hcHomeWxWords">' + esc(WX_WORDS[st.state] || cap(st.state)) + '</span>' + (t != null ? '<span class="hcHomeWxTemp">' + esc(Math.round(t) + unit) + '</span>' : '') + '</span>';
+    return '<span class="hcHomeWx activityRow" data-tone="blue"><span class="hcHomeWxIcon" aria-hidden="true"><span class="wbWx ' + kind + '">' + art.svg + '</span></span>' +
+      '<button class="tfName" type="button" data-labs-weather aria-label="' + esc('Weather, ' + words + (temp ? ', ' + temp : '') + ': see it in HomeCore Labs') + '" title="Weather">' +
+      '<span class="activityRowName">' + esc(words) + '</span>' + (temp ? '<span class="activityRowMeta hcHomeWxTemp">' + esc(temp) + '</span>' : '') + '</button></span>';
   }
   function alignHomeClock() {
     const title = grid?.querySelector('.tfDashTitle'), bar = grid?.querySelector('.tfDashBarRow > *');
