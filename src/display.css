@@ -1649,3 +1649,6 @@ button.tfAreaIcon{cursor:pointer}
 #app.tfOverview.hcNoCallouts #homeView .tfRoomTile .tfActionHead .activityRowMeta{display:block!important}
 #app.tfOverview.hcNoCallouts #homeView .tfRoomTile .tfRoomInline{display:inline!important}
 #app.tfOverview.hcNoCallouts #homeView .tfRoomTile[data-cols="1"] .tfRoomDevices{display:flex!important;flex-wrap:wrap}
+/* Home on a phone (Matt, 8 Dec: "it should be able to fit four icons across"): a small card is 147 inside its padding, and
+   four 40 icons need 160, so a row of four reaches 8 into the padding each side (163), the icons spread across it, touching */
+#app.tfOverview.hcHomePhone #homeView .tfRoomTile[data-cols="1"] .tfRoomDevices:has(>.tfIcon:nth-child(4)){margin-inline:calc(-1 * var(--ha-space-2));gap:0;justify-content:space-between}

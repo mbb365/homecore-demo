@@ -2412,6 +2412,7 @@ export function mountTestFocus(root, { config, getHass }) {
     app.classList.toggle('hcSumsFit', sumsFit());
     app.classList.toggle('hcNoCallouts', prefs.home?.callouts === false); // Edit Home page → Large callouts off
     app.classList.toggle('hcFavStrip', strip);
+    app.classList.toggle('hcHomePhone', phone); // Home on a phone: a small area card's four device icons fit across (display.css)
     const heads = shown.filter((it) => HEAD.includes(it.key) || (strip && it.key === 'favs'));
     heads.sort((a, b) => ['title', 'sums', 'favs'].indexOf(a.key) - ['title', 'sums', 'favs'].indexOf(b.key));
     heads.forEach((it) => {
@@ -2512,8 +2513,14 @@ export function mountTestFocus(root, { config, getHass }) {
       // its rows as the dashboard counts them (a big one, or one grown down in Bento, more), so it shows what the dashboard's
       // area card shows at that size
       at.forEach((p) => { p.it.el.dataset.rows = Math.min(5, p.sr * dims.rows); Object.assign(p.it.el.style, { width: (p.sc * w + (p.sc - 1) * gap) + 'px', height: (p.sr * ch + (p.sr - 1) * gap) + 'px' }); });
-      // a phone's row as tall as its tallest card, measured once they've all let go of their old height
+      // a phone's row as tall as its tallest card, measured once they've all let go of their old height (Matt, 8 Dec:
+      // "optimise the lengths the area cards when in mobile view"; they were all the desktop's height, a gap under most)
       const rowH = [...Array(rowsN)].map(() => ch);
+      if (phone) {
+        at.forEach((p) => { p.it.el.style.height = ''; });
+        rowH.forEach((_, r) => { const hs = at.filter((p) => p.r === r && p.sr === 1).map((p) => p.it.el.offsetHeight); if (hs.length) rowH[r] = Math.max(...hs); });
+        at.forEach((p) => { p.it.el.style.height = rowH.slice(p.r, p.r + p.sr).reduce((a, b) => a + b, 0) + (p.sr - 1) * gap + 'px'; });
+      }
       const rowY = []; let y = headH(f);
       rowH.forEach((h, r) => { rowY[r] = y; y += h + gap; });
       return { h: y - (rowsN ? gap : 0), places: at.map((p) => ({ it: p.it, x: p.c * (w + gap), y: rowY[p.r], w: p.sc * w + (p.sc - 1) * gap, h: rowH.slice(p.r, p.r + p.sr).reduce((a, b) => a + b, 0) + (p.sr - 1) * gap })) };
